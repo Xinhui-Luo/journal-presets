@@ -90,7 +90,7 @@ python3 -m unittest discover -s tests -v
 | [eq2word](https://github.com/Xinhui-Luo/eq2word) | 论文公式截图/文本/整篇 PDF → Word 原生可编辑 OMML 公式 | ✅ 已开源 |
 | **journal-presets**（本仓库） | 控制·机器人·航空航天 机器可读期刊排版规范与避坑底座 | ✅ 已开源 |
 | [tab2word](https://github.com/Xinhui-Luo/tab2word) | 论文表格截图/LaTeX/CSV → Word 原生标准学术三线表（零依赖，原生联动本库） | ✅ 已开源 |
-| `cite-guard` | 参考文献真伪核验（防 AI 幻觉）+ GB/T 7714 / 期刊格式生成 | ⏳ 规划中 |
+| [cite-guard](https://github.com/Xinhui-Luo/cite-guard) | 参考文献防幻觉验真 + 元数据补全 + GB/T 7714 / 期刊格式与 Word `.docx` 导出 | ✅ 已开源 |
 
 ## License
 
