@@ -44,6 +44,15 @@ python3 scripts/build_catalog.py
 python3 -m unittest discover -s tests -v
 ```
 
+## Research Skill Suite
+
+| Repository | Purpose | Status |
+| :--- | :--- | :--- |
+| [research-lets-go](https://github.com/Xinhui-Luo/research-lets-go) | Literature discovery, attribution-audited deep reading, and Obsidian research vault | ✅ Open Source |
+| [eq2word](https://github.com/Xinhui-Luo/eq2word) | Paper equations (screenshots / text / PDF) → native Word OMML | ✅ Open Source |
+| **journal-presets** (this repo) | Machine-readable formatting presets for 27 Control/Robotics/Aerospace journals | ✅ Open Source |
+| [tab2word](https://github.com/Xinhui-Luo/tab2word) | Zero-dependency academic three-line table converter for Word/WPS (`.docx`) | ✅ Open Source |
+
 ## License
 
 [MIT](./LICENSE)
