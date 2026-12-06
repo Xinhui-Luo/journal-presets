@@ -1,0 +1,22 @@
+{
+  "id": "aiaa-jgcd",
+  "extends": "aiaa-journal",
+  "name": "Journal of Guidance, Control, and Dynamics",
+  "name_zh": "制导、控制与动力学期刊（AIAA 航宇控制顶刊）",
+  "short_name": "AIAA JGCD",
+  "aliases": ["JGCD", "J. Guid. Control Dyn.", "AIAA-JGCD"],
+  "domain": ["aerospace", "control"],
+  "meta": {
+    "issn": "0731-5090",
+    "page_limit": "Full-Length Paper: recommended ≤ 12,000 words (~12 two-column pages); Engineering Note: ≤ 2,500 words (~3–4 pages)",
+    "official_url": "https://arc.aiaa.org/journal/jgcd",
+    "template_links": {
+      "author_guide": "https://www.aiaa.org/publications/journals/Journal-Author"
+    }
+  },
+  "pitfalls": [
+    "JGCD 审稿极其看重航天/航空物理建模保真度（动力学方程、坐标系定义、气动/轨道摄动参数）与工程可落地性。",
+    "强烈建议在摘要之后紧跟 Nomenclature 符号表，按字母顺序（英文→希腊字母→上下标）清晰定义全部符号。",
+    "初稿用单栏双倍行距模板（new-aiaa），切勿为了压页数强行改小字号或行距。"
+  ]
+}

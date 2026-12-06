@@ -1,0 +1,27 @@
+{
+  "id": "aas-cn",
+  "extends": "cn-gbt7714",
+  "name": "自动化学报 (Acta Automatica Sinica)",
+  "name_zh": "自动化学报",
+  "short_name": "自动化学报",
+  "aliases": ["AAS", "Acta Automatica Sinica", "zidonghuaxuebao"],
+  "domain": ["control", "robotics"],
+  "publisher": "中国自动化学会 / 中国科学院自动化研究所",
+  "meta": {
+    "issn": "0254-4156",
+    "review_model": "single-blind",
+    "page_limit": "长文一般 10–16 页，短文 6–8 页",
+    "latex_class": "自动化学报官方 LaTeX / Word 模板",
+    "official_url": "https://www.aas.net.cn/",
+    "template_links": {
+      "latex": "https://www.aas.net.cn/news/xzzx.htm",
+      "word": "https://www.aas.net.cn/news/xzzx.htm",
+      "author_guide": "https://www.aas.net.cn/news/tgzn.htm"
+    }
+  },
+  "pitfalls": [
+    "国内控制领域旗舰中文刊（EI），要求中英文摘要翔实（英文摘要不少于 150 词），所有图表均须中英文双语题名。",
+    "参考文献遵循 GB/T 7714-2015，中文文献需附对应英文译文并标注 (in Chinese)。",
+    "图内坐标轴严格写「物理量符号/单位」，矩阵与向量须粗斜体，微分算子 d 正体。"
+  ]
+}

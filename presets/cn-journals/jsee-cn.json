@@ -1,0 +1,25 @@
+{
+  "id": "jsee-cn",
+  "extends": "cn-gbt7714",
+  "name": "系统工程与电子技术 (Systems Engineering and Electronics)",
+  "name_zh": "系统工程与电子技术",
+  "short_name": "系统工程与电子技术",
+  "aliases": ["JSEE", "Systems Engineering and Electronics", "xitonggongchengyudianzijishu"],
+  "domain": ["aerospace", "control"],
+  "publisher": "中国航天科工防御技术研究院 / 中国宇航学会",
+  "meta": {
+    "issn": "1001-506X",
+    "review_model": "double-blind",
+    "page_limit": "一般 8–12 页（双栏）",
+    "latex_class": "系统工程与电子技术官方 Word 模板",
+    "official_url": "https://www.sys-ele.com/",
+    "template_links": {
+      "word": "https://www.sys-ele.com/",
+      "author_guide": "https://www.sys-ele.com/"
+    }
+  },
+  "pitfalls": [
+    "涵盖制导控制、雷达信号、复杂系统与集群协同，要求提供中英文双语摘要与双语图表题。",
+    "参考文献执行 GB/T 7714-2015 且中文文献附英文译文，表格为标准三线表。"
+  ]
+}

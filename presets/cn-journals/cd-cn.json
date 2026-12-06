@@ -1,0 +1,25 @@
+{
+  "id": "cd-cn",
+  "extends": "cn-gbt7714",
+  "name": "控制与决策 (Control and Decision)",
+  "name_zh": "控制与决策",
+  "short_name": "控制与决策",
+  "aliases": ["CD", "Control and Decision", "kongzhiyujuece"],
+  "domain": ["control"],
+  "publisher": "东北大学",
+  "meta": {
+    "issn": "1001-0920",
+    "review_model": "double-blind",
+    "page_limit": "一般 7–10 页（双栏）",
+    "latex_class": "控制与决策官方 Word / LaTeX 模板",
+    "official_url": "https://kzyjc.alljournals.cn/",
+    "template_links": {
+      "word": "https://kzyjc.alljournals.cn/",
+      "author_guide": "https://kzyjc.alljournals.cn/"
+    }
+  },
+  "pitfalls": [
+    "初审双盲，初稿 Word/PDF 中切勿保留作者姓名、单位、基金项目及 PDF 文档属性作者信息。",
+    "所有图表必须中英文双语题名，表格为严格三线表，中文参考文献需附英文对照。"
+  ]
+}

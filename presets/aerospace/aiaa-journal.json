@@ -1,0 +1,21 @@
+{
+  "id": "aiaa-journal",
+  "extends": "aiaa-journal",
+  "name": "AIAA Journal",
+  "name_zh": "美国航空航天学会会刊",
+  "short_name": "AIAA J.",
+  "aliases": ["AIAAJ", "AIAA J", "AIAA Journal"],
+  "domain": ["aerospace"],
+  "meta": {
+    "issn": "0001-1452",
+    "page_limit": "Regular Article: ~10–14 two-column pages; Technical Note: ≤ 2,500 words",
+    "official_url": "https://arc.aiaa.org/journal/aiaaj",
+    "template_links": {
+      "author_guide": "https://www.aiaa.org/publications/journals/Journal-Author"
+    }
+  },
+  "pitfalls": [
+    "AIAA Journal 偏重空气动力学、流体力学、结构力学与推进等基础航空航天学科，需清晰交代网格无关性/实验误差棒。",
+    "摘要严格控制在 100–200 词，不含公式、引用与未定义缩写，参考文献需附完整 DOI。"
+  ]
+}

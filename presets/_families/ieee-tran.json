@@ -1,0 +1,68 @@
+{
+  "_family_id": "ieee-tran",
+  "_description": "Base formatting specification for IEEE Transactions, Letters, and Conferences using IEEEtran.",
+  "venue_type": "journal",
+  "language": "en",
+  "publisher": "IEEE",
+  "meta": {
+    "review_model": "single-blind",
+    "latex_class": "IEEEtran",
+    "template_links": {
+      "latex": "https://journals.ieeeauthorcenter.ieee.org/create-your-ieee-journal-article/authoring-tools-and-templates/tools-for-ieee-authors/ieee-article-templates/",
+      "word": "https://journals.ieeeauthorcenter.ieee.org/create-your-ieee-journal-article/authoring-tools-and-templates/tools-for-ieee-authors/ieee-article-templates/",
+      "author_guide": "https://journals.ieeeauthorcenter.ieee.org/"
+    }
+  },
+  "layout": {
+    "paper_size": "Letter",
+    "columns": 2,
+    "draft_columns": 2,
+    "single_column_width_mm": 88.9,
+    "double_column_width_mm": 181.8,
+    "body_font_en": "Times New Roman",
+    "body_font_size_pt": 10
+  },
+  "equation": {
+    "font_en": "Times New Roman",
+    "font_size_pt": 10,
+    "numbering_style": "(1)",
+    "inline_ref_style": "(1) (use 'Equation (1)' only at sentence start)",
+    "notes": "Flush-right equation numbers; avoid 'Eq. (1)' in IEEE Transactions."
+  },
+  "table": {
+    "style": "ieee-three-line",
+    "top_bottom_rule_pt": 1.0,
+    "mid_rule_pt": 0.5,
+    "font_en": "Times New Roman",
+    "font_size_pt": 8,
+    "caption_position": "top",
+    "caption_format": "TABLE I (Roman numeral, centered, ALL CAPS or small caps)",
+    "bilingual_caption": false,
+    "header_bold": true,
+    "notes": "No vertical rules; avoid footnotes inside table cells when possible."
+  },
+  "figure": {
+    "recommended_fonts": ["Times New Roman", "Arial", "Helvetica"],
+    "min_font_size_pt": 8,
+    "min_dpi_raster": 300,
+    "min_dpi_lineart": 600,
+    "vector_formats": ["PDF", "EPS"],
+    "caption_position": "bottom",
+    "caption_format": "Fig. 1. Caption text. (use 'Figure 1' only at sentence start)",
+    "bilingual_caption": false,
+    "color_policy": "Ensure readability in grayscale print; prefer distinct line styles and markers."
+  },
+  "citation": {
+    "style_name": "IEEE",
+    "csl": "ieee",
+    "bst": "IEEEtran",
+    "in_text_format": "[1], [2]–[4]",
+    "order": "citation-order",
+    "doi_required": false
+  },
+  "pitfalls": [
+    "IEEE 正文引用公式直接写 (1) 而非 Eq. (1)，仅在句首写 Equation (1)。",
+    "IEEE 表格标题必须在表上方且使用罗马数字（TABLE I），切勿写成 Table 1。",
+    "插图必须嵌入全部字体（PDF Type 1/TrueType），避免 IEEE PDF eXpress 校验报错。"
+  ]
+}

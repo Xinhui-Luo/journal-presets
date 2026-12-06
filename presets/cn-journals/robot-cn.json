@@ -1,0 +1,25 @@
+{
+  "id": "robot-cn",
+  "extends": "cn-gbt7714",
+  "name": "机器人 (Robot)",
+  "name_zh": "机器人",
+  "short_name": "机器人",
+  "aliases": ["Robot", "jiqiren", "沈阳自动化所机器人"],
+  "domain": ["robotics"],
+  "publisher": "中国科学院沈阳自动化研究所 / 中国自动化学会",
+  "meta": {
+    "issn": "1002-0446",
+    "review_model": "double-blind",
+    "page_limit": "一般 8–12 页（双栏）",
+    "latex_class": "《机器人》官方 Word / LaTeX 模板",
+    "official_url": "https://robot.sia.cn/",
+    "template_links": {
+      "word": "https://robot.sia.cn/",
+      "author_guide": "https://robot.sia.cn/"
+    }
+  },
+  "pitfalls": [
+    "国内机器人领域顶级中文 EI 期刊，非常看重实物样机与真实实验数据，纯仿真文章较难通过。",
+    "所有插图与三线表均需中英文双语题名，实物实验照片需清晰标注关键部件中文/英文图注。"
+  ]
+}

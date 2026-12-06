@@ -1,0 +1,21 @@
+{
+  "id": "ras",
+  "extends": "elsevier-elsarticle",
+  "name": "Robotics and Autonomous Systems",
+  "name_zh": "机器人与自主系统",
+  "short_name": "RAS",
+  "aliases": ["Robot. Auton. Syst.", "Elsevier RAS"],
+  "domain": ["robotics"],
+  "meta": {
+    "issn": "0921-8890",
+    "page_limit": "No strict page limit (typical 10–16 published pages)",
+    "official_url": "https://www.sciencedirect.com/journal/robotics-and-autonomous-systems",
+    "template_links": {
+      "author_guide": "https://www.sciencedirect.com/journal/robotics-and-autonomous-systems/publish/guide-for-authors"
+    }
+  },
+  "pitfalls": [
+    "Elsevier 体系需附 3–5 条 Highlights（每条 ≤ 85 字符）与作者贡献声明。",
+    "涉及自主移动机器人或无人机实验时，需说明对比基线的公平复现参数与计算耗时。"
+  ]
+}

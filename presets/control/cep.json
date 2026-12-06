@@ -1,0 +1,29 @@
+{
+  "id": "cep",
+  "extends": "elsevier-elsarticle",
+  "name": "Control Engineering Practice",
+  "name_zh": "控制工程实践",
+  "short_name": "CEP",
+  "aliases": ["Control Eng. Pract.", "IFAC CEP"],
+  "domain": ["control"],
+  "meta": {
+    "issn": "0967-0661",
+    "page_limit": "No strict limit (typical 10–15 published pages)",
+    "official_url": "https://www.sciencedirect.com/journal/control-engineering-practice",
+    "template_links": {
+      "author_guide": "https://www.sciencedirect.com/journal/control-engineering-practice/publish/guide-for-authors"
+    }
+  },
+  "citation": {
+    "style_name": "APA / Author-Year",
+    "csl": "apa",
+    "bst": "elsarticle-harv",
+    "in_text_format": "(Smith, 2024)",
+    "order": "alphabetical",
+    "doi_required": true
+  },
+  "pitfalls": [
+    "CEP 强调工业/工程实际应用背景，纯数学证明缺乏实验台或工业工况验证的稿件拒稿率很高。",
+    "参考文献采用 Author-Year 风格（elsarticle-harv），需附带 3–5 条 Highlights。"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "cta-cn",
+  "extends": "cn-gbt7714",
+  "name": "控制理论与应用 (Control Theory & Applications)",
+  "name_zh": "控制理论与应用",
+  "short_name": "控制理论与应用",
+  "aliases": ["CTA", "Control Theory & Applications", "kongzhililunyuyingyong"],
+  "domain": ["control"],
+  "publisher": "华南理工大学 / 中国科学院数学与系统科学研究院",
+  "meta": {
+    "issn": "1000-8152",
+    "review_model": "double-blind",
+    "page_limit": "一般 8–12 页（双栏）",
+    "latex_class": "控制理论与应用官方 LaTeX / Word 模板",
+    "official_url": "http://jcta.alljournals.ac.cn/",
+    "template_links": {
+      "latex": "http://jcta.alljournals.ac.cn/",
+      "word": "http://jcta.alljournals.ac.cn/",
+      "author_guide": "http://jcta.alljournals.ac.cn/"
+    }
+  },
+  "pitfalls": [
+    "中英文图题、表题缺一不可，且中文参考文献须附规范英文译文。",
+    "定理、引理、注释、假设需按全文统一连续编号，变量正斜体与向量粗斜体审查较严。"
+  ]
+}

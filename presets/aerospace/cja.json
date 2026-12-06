@@ -1,0 +1,21 @@
+{
+  "id": "cja",
+  "extends": "elsevier-elsarticle",
+  "name": "Chinese Journal of Aeronautics",
+  "name_zh": "中国航空学报（英文版）",
+  "short_name": "CJA",
+  "aliases": ["Chin. J. Aeronaut.", "中国航空学报英文版"],
+  "domain": ["aerospace", "control"],
+  "meta": {
+    "issn": "1000-9361",
+    "page_limit": "Regular paper: typical 10–18 published pages",
+    "official_url": "https://www.sciencedirect.com/journal/chinese-journal-of-aeronautics",
+    "template_links": {
+      "author_guide": "https://www.sciencedirect.com/journal/chinese-journal-of-aeronautics/publish/guide-for-authors"
+    }
+  },
+  "pitfalls": [
+    "CJA 由北京航空航天大学主办、Elsevier 出版（OA），图表坐标轴习惯标注清晰物理量与国际单位（SI），避免非标准英制单位混用。",
+    "初审重视工程创新性与航空航天应用背景，需提交 Highlights 与 Graphical Abstract（推荐）。"
+  ]
+}

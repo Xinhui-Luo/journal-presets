@@ -1,0 +1,23 @@
+{
+  "id": "ieee-tcst",
+  "extends": "ieee-tran",
+  "name": "IEEE Transactions on Control Systems Technology",
+  "name_zh": "IEEE 控制系统技术汇刊",
+  "short_name": "IEEE TCST",
+  "aliases": ["TCST", "IEEE-TCST", "Trans. Control Syst. Technol."],
+  "domain": ["control", "robotics", "aerospace"],
+  "meta": {
+    "issn": "1063-6536",
+    "page_limit": "Regular paper: 16 pages (overlength fee above 12); Brief paper: 8 pages (overlength fee above 6)",
+    "latex_class": "IEEEtran (journal / twocolumn)",
+    "official_url": "https://ieeecss.org/publication/transactions-control-systems-technology",
+    "template_links": {
+      "author_guide": "https://ieeecss.org/publication/transactions-control-systems-technology/information-authors"
+    }
+  },
+  "pitfalls": [
+    "TCST 极度看重工程可实现性与硬件/高保真实验验证，纯理想仿真文章容易被 Desk Reject。",
+    "须在引言或实验节清晰给出真实物理参数、采样周期、传感器噪声与计算实时性数据。",
+    "遵循 IEEE CSS 双栏排版规范，图表单位与物理量纲必须完整无缺。"
+  ]
+}

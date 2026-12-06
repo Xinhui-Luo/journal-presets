@@ -1,0 +1,21 @@
+{
+  "id": "acta-astronautica",
+  "extends": "elsevier-elsarticle",
+  "name": "Acta Astronautica",
+  "name_zh": "宇航学报（国际宇航科学院 IAA 会刊）",
+  "short_name": "Acta Astronaut.",
+  "aliases": ["AA", "Acta Astronautica", "IAA Acta"],
+  "domain": ["aerospace"],
+  "meta": {
+    "issn": "0094-5765",
+    "page_limit": "No strict limit (typical 10–16 published pages)",
+    "official_url": "https://www.sciencedirect.com/journal/acta-astronautica",
+    "template_links": {
+      "author_guide": "https://www.sciencedirect.com/journal/acta-astronautica/publish/guide-for-authors"
+    }
+  },
+  "pitfalls": [
+    "Acta Astronautica 面向空间任务、轨道力学、航天器控制与深空探测，需明确交代具体航天任务背景与约束。",
+    "遵循 Elsevier elsarticle 规范，需提交 Highlights 与伦理/利益冲突声明。"
+  ]
+}

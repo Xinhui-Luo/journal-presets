@@ -1,0 +1,21 @@
+{
+  "id": "scl",
+  "extends": "elsevier-elsarticle",
+  "name": "Systems & Control Letters",
+  "name_zh": "系统与控制快报",
+  "short_name": "SCL",
+  "aliases": ["Syst. Control Lett.", "Systems and Control Letters"],
+  "domain": ["control"],
+  "meta": {
+    "issn": "0167-6911",
+    "page_limit": "Concise letter format (typically 6–8 two-column pages)",
+    "official_url": "https://www.sciencedirect.com/journal/systems-and-control-letters",
+    "template_links": {
+      "author_guide": "https://www.sciencedirect.com/journal/systems-and-control-letters/publish/guide-for-authors"
+    }
+  },
+  "pitfalls": [
+    "SCL 定位为短小精悍的高水平控制理论快报，篇幅过长会被要求删减或转投长文期刊。",
+    "需提交 3–5 条 Highlights，参考文献按引用顺序编号（elsarticle-num）。"
+  ]
+}

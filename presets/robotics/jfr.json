@@ -1,0 +1,70 @@
+{
+  "id": "jfr",
+  "name": "Journal of Field Robotics",
+  "name_zh": "野外机器人期刊",
+  "short_name": "JFR",
+  "aliases": ["J. Field Robot.", "Wiley JFR"],
+  "domain": ["robotics", "aerospace"],
+  "venue_type": "journal",
+  "language": "en",
+  "publisher": "Wiley",
+  "meta": {
+    "issn": "1556-4967",
+    "review_model": "single-blind",
+    "page_limit": "No strict limit (typical 15–25 pages for field system papers)",
+    "latex_class": "WileyNJD-v2 / APA Word",
+    "official_url": "https://onlinelibrary.wiley.com/journal/15564967",
+    "template_links": {
+      "author_guide": "https://onlinelibrary.wiley.com/page/journal/15564967/homepage/forauthors.html"
+    }
+  },
+  "layout": {
+    "paper_size": "Letter",
+    "columns": 2,
+    "draft_columns": 1,
+    "single_column_width_mm": 85.0,
+    "double_column_width_mm": 176.0,
+    "body_font_en": "Times New Roman",
+    "body_font_size_pt": 10
+  },
+  "equation": {
+    "font_en": "Times New Roman",
+    "font_size_pt": 10,
+    "numbering_style": "(1)",
+    "inline_ref_style": "Equation (1) or (1)"
+  },
+  "table": {
+    "style": "three-line",
+    "top_bottom_rule_pt": 1.0,
+    "mid_rule_pt": 0.5,
+    "font_en": "Times New Roman",
+    "font_size_pt": 9,
+    "caption_position": "top",
+    "caption_format": "TABLE 1 Caption text",
+    "bilingual_caption": false,
+    "header_bold": true
+  },
+  "figure": {
+    "recommended_fonts": ["Arial", "Helvetica", "Times New Roman"],
+    "min_font_size_pt": 8,
+    "min_dpi_raster": 300,
+    "min_dpi_lineart": 600,
+    "vector_formats": ["EPS", "PDF", "TIFF"],
+    "caption_position": "bottom",
+    "caption_format": "FIGURE 1 Caption text.",
+    "bilingual_caption": false,
+    "color_policy": "Free online color; real-world outdoor/field photos strongly valued."
+  },
+  "citation": {
+    "style_name": "APA (Author-Year)",
+    "csl": "apa",
+    "bst": "apalike",
+    "in_text_format": "(Smith et al., 2024)",
+    "order": "alphabetical",
+    "doi_required": true
+  },
+  "pitfalls": [
+    "JFR 明确要求真实非结构化野外/复杂环境（Field）实机测试，纯实验室室内或纯仿真极易被拒。",
+    "Wiley JFR 采用 APA Author-Year 引用，并鼓励附上真实野外测试的故障分析与 Lessons Learned。"
+  ]
+}

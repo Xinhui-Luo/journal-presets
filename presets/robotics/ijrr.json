@@ -1,0 +1,73 @@
+{
+  "id": "ijrr",
+  "name": "The International Journal of Robotics Research",
+  "name_zh": "国际机器人研究期刊",
+  "short_name": "IJRR",
+  "aliases": ["Int. J. Robot. Res.", "SAGE IJRR"],
+  "domain": ["robotics"],
+  "venue_type": "journal",
+  "language": "en",
+  "publisher": "SAGE",
+  "meta": {
+    "issn": "0278-3649",
+    "review_model": "single-blind",
+    "page_limit": "No strict page limit (typical 15–30 pages for comprehensive full papers)",
+    "latex_class": "sagej",
+    "official_url": "https://journals.sagepub.com/home/ijr",
+    "template_links": {
+      "latex": "https://us.sagepub.com/en-us/nam/latex-template",
+      "author_guide": "https://journals.sagepub.com/author-instructions/IJR"
+    }
+  },
+  "layout": {
+    "paper_size": "A4",
+    "columns": 2,
+    "draft_columns": 2,
+    "single_column_width_mm": 84.0,
+    "double_column_width_mm": 175.0,
+    "body_font_en": "Times New Roman",
+    "body_font_size_pt": 9.5
+  },
+  "equation": {
+    "font_en": "Times New Roman",
+    "font_size_pt": 9.5,
+    "numbering_style": "(1)",
+    "inline_ref_style": "(1) or Equation (1)",
+    "notes": "Follow sagej.cls math conventions."
+  },
+  "table": {
+    "style": "three-line",
+    "top_bottom_rule_pt": 1.0,
+    "mid_rule_pt": 0.5,
+    "font_en": "Times New Roman",
+    "font_size_pt": 8.5,
+    "caption_position": "top",
+    "caption_format": "Table 1. Caption text.",
+    "bilingual_caption": false,
+    "header_bold": true,
+    "notes": "Standard three-line table; no vertical borders."
+  },
+  "figure": {
+    "recommended_fonts": ["Helvetica", "Arial", "Times New Roman"],
+    "min_font_size_pt": 7.5,
+    "min_dpi_raster": 300,
+    "min_dpi_lineart": 600,
+    "vector_formats": ["EPS", "PDF"],
+    "caption_position": "bottom",
+    "caption_format": "Figure 1. Caption text.",
+    "bilingual_caption": false,
+    "color_policy": "Free online color; high-res multimedia extensions strongly encouraged."
+  },
+  "citation": {
+    "style_name": "SAGE Harvard (Author-Year)",
+    "csl": "sage-harvard",
+    "bst": "SageH",
+    "in_text_format": "(Smith et al., 2024)",
+    "order": "alphabetical",
+    "doi_required": false
+  },
+  "pitfalls": [
+    "IJRR 使用 SAGE 官方模板 sagej.cls，参考文献为 SAGE Harvard（Author-Year），不是 IEEE 数字编号。",
+    "插图标题写完整单词 Figure 1.（非 Fig. 1.），多媒体扩展文件（Extension 1, 2...）需在正文和附录索引中逐一对应。"
+  ]
+}

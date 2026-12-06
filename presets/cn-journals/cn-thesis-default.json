@@ -1,0 +1,66 @@
+{
+  "id": "cn-thesis-default",
+  "extends": "cn-gbt7714",
+  "name": "Chinese University Master/PhD Thesis (General Standard)",
+  "name_zh": "中国高校硕博学位论文通用规范",
+  "short_name": "中文硕博学位论文",
+  "aliases": ["thesis", "cn-thesis", "硕士论文", "博士论文", "学位论文", "毕业论文"],
+  "domain": ["general", "control", "robotics", "aerospace"],
+  "venue_type": "thesis",
+  "language": "zh",
+  "publisher": "中国高校通用（参考 GB/T 7713.1 / GB/T 7714-2015）",
+  "meta": {
+    "review_model": "double-blind",
+    "page_limit": "硕士一般 3–5 万字，博士一般 8–12 万字（以本校研究生院要求为准）",
+    "latex_class": "Word (.docx) / 校级 LaTeX 模板（如 buaathesis, thuthesis, hithesis）",
+    "official_url": "https://openstd.samr.gov.cn/",
+    "template_links": {}
+  },
+  "layout": {
+    "paper_size": "A4",
+    "columns": 1,
+    "draft_columns": 1,
+    "single_column_width_mm": 150.0,
+    "double_column_width_mm": 150.0,
+    "body_font_en": "Times New Roman",
+    "body_font_zh": "宋体",
+    "body_font_size_pt": 12
+  },
+  "equation": {
+    "font_en": "Times New Roman",
+    "font_zh": "宋体",
+    "font_size_pt": 12,
+    "numbering_style": "(2.1) 或 (2-1)（按章编号）",
+    "inline_ref_style": "式 (2.1)",
+    "notes": "与 eq2word 默认排版（新罗马小四 12pt + 宋体）完全对齐。"
+  },
+  "table": {
+    "style": "three-line",
+    "top_bottom_rule_pt": 1.5,
+    "mid_rule_pt": 0.5,
+    "font_en": "Times New Roman",
+    "font_zh": "宋体",
+    "font_size_pt": 10.5,
+    "caption_position": "top",
+    "caption_format": "表 2.1 中文表题（表上居中，五号加粗）",
+    "bilingual_caption": false,
+    "header_bold": true,
+    "notes": "跨页表格须开启「在各页顶端以标题行形式重复出现」并标注「续表」。"
+  },
+  "figure": {
+    "recommended_fonts": ["宋体", "Times New Roman", "Arial"],
+    "min_font_size_pt": 9,
+    "min_dpi_raster": 300,
+    "min_dpi_lineart": 600,
+    "vector_formats": ["SVG", "EMF", "PDF", "EPS"],
+    "caption_position": "bottom",
+    "caption_format": "图 2.1 中文图题（图下居中，五号）",
+    "bilingual_caption": false,
+    "color_policy": "兼顾黑白打印可读性，曲线使用不同线型与标记区分。"
+  },
+  "pitfalls": [
+    "盲审版必须彻底删除封面作者/导师姓名、致谢、攻读学位期间发表论文作者姓名与 PDF 文档属性作者。",
+    "公式、图、表均按章编号（如式 (3.1)、图 3.2、表 3.1），正文交叉引用切勿出现断号或错位。",
+    "参考文献严格执行 GB/T 7714-2015（含文献类型标识 [J]/[C]/[D] 与全半角标点统一）。"
+  ]
+}

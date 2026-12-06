@@ -1,0 +1,37 @@
+{
+  "id": "automatica",
+  "extends": "elsevier-elsarticle",
+  "name": "Automatica",
+  "name_zh": "Automatica（IFAC 旗舰期刊）",
+  "short_name": "Automatica",
+  "aliases": ["IFAC Automatica", "AUT"],
+  "domain": ["control"],
+  "meta": {
+    "issn": "0005-1098",
+    "page_limit": "Regular paper: 10–14 two-column pages; Brief paper: 6–8 two-column pages; Technical Communique: 3–4 pages",
+    "latex_class": "autart",
+    "official_url": "https://www.sciencedirect.com/journal/automatica",
+    "template_links": {
+      "latex": "https://www.ifac-control.org/publications/automatica",
+      "author_guide": "https://www.sciencedirect.com/journal/automatica/publish/guide-for-authors"
+    }
+  },
+  "layout": {
+    "draft_columns": 2,
+    "single_column_width_mm": 84.0,
+    "double_column_width_mm": 175.0
+  },
+  "citation": {
+    "style_name": "Harvard (Author-Year)",
+    "csl": "elsevier-harvard",
+    "bst": "agsm / plain",
+    "in_text_format": "(Smith, 2024)",
+    "order": "alphabetical",
+    "doi_required": false
+  },
+  "pitfalls": [
+    "Automatica 使用专用的 autart.cls（而非通用 elsarticle.cls），且初稿通常直接按双栏提交以便核对页数。",
+    "参考文献为 Author-Year（Harvard 风格），而非数字编号，切勿套用 elsarticle-num。",
+    "投稿系统为 PaperPlaza（与 IEEE CSS 相同），而非 Elsevier Editorial Manager。"
+  ]
+}

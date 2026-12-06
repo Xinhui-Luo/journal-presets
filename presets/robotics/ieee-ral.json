@@ -1,0 +1,23 @@
+{
+  "id": "ieee-ral",
+  "extends": "ieee-tran",
+  "name": "IEEE Robotics and Automation Letters",
+  "name_zh": "IEEE 机器人与自动化快报",
+  "short_name": "IEEE RA-L",
+  "aliases": ["RA-L", "RAL", "IEEE RAL", "Robot. Autom. Lett."],
+  "domain": ["robotics"],
+  "meta": {
+    "issn": "2377-3766",
+    "page_limit": "6 pages included; strict hard cap of 8 pages (2 extra pages incur mandatory overlength fee)",
+    "latex_class": "IEEEtran (letterpaper, 10pt, journal, twoside) or ieeeconf for ICRA/IROS option",
+    "official_url": "https://www.ieee-ras.org/publications/ra-l",
+    "template_links": {
+      "author_guide": "https://www.ieee-ras.org/publications/ra-l/information-for-authors-ra-l"
+    }
+  },
+  "pitfalls": [
+    "RA-L 严格执行 6+2 页限制（含参考文献，硬上限 8 页），超过 8 页直接 Desk Reject。",
+    "选择 RA-L + ICRA/IROS 联投时，初稿须按指定会议截止日期与对应模板要求提交。",
+    "摘要与关键词必须从 IEEE RAS 官方关键词列表中选取（用于匹配编辑与审稿人）。"
+  ]
+}

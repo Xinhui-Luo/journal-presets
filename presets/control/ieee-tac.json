@@ -1,0 +1,23 @@
+{
+  "id": "ieee-tac",
+  "extends": "ieee-tran",
+  "name": "IEEE Transactions on Automatic Control",
+  "name_zh": "IEEE 自动控制汇刊",
+  "short_name": "IEEE TAC",
+  "aliases": ["TAC", "IEEE-TAC", "Trans. Autom. Control", "自动控制汇刊"],
+  "domain": ["control"],
+  "meta": {
+    "issn": "0018-9286",
+    "page_limit": "Full paper: 16 pages (overlength fee above 12); Technical Note: 8 pages (overlength fee above 6)",
+    "latex_class": "IEEEtran (journal / twocolumn)",
+    "official_url": "https://ieeecss.org/publication/transactions-automatic-control",
+    "template_links": {
+      "author_guide": "https://ieeecss.org/publication/transactions-automatic-control/information-authors"
+    }
+  },
+  "pitfalls": [
+    "Full paper 超过 12 页、Technical Note 超过 6 页开始收超页费，硬上限分别为 16 页和 8 页。",
+    "理论推导需严格区分 Assumption / Lemma / Theorem / Proof 环境，且所有定理前提必须在主文明确列出。",
+    "IEEE CSS 旗下期刊使用 PaperPlaza 投稿，初稿须为双栏 PDF（final style），避免使用自定义宏破坏页数测算。"
+  ]
+}

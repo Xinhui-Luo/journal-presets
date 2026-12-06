@@ -1,0 +1,28 @@
+{
+  "id": "ieee-cdc-acc",
+  "extends": "ieee-tran",
+  "name": "IEEE CDC / ACC (Control Systems Society Conferences)",
+  "name_zh": "IEEE 决策与控制会议 / 美国控制会议",
+  "short_name": "CDC / ACC",
+  "aliases": ["CDC", "ACC", "IEEE CDC", "IEEE ACC", "ieeeconf"],
+  "domain": ["control"],
+  "venue_type": "conference",
+  "meta": {
+    "page_limit": "Initial: up to 8 pages (typical 6 pages); Final: 6 pages included (max 8 with overlength fee)",
+    "latex_class": "ieeeconf",
+    "official_url": "https://ieeecss.org/conferences",
+    "template_links": {
+      "latex": "https://css.paperplaza.net/conferences/support/tex.php",
+      "author_guide": "https://css.paperplaza.net/conferences/support/support.php"
+    }
+  },
+  "layout": {
+    "paper_size": "Letter",
+    "single_column_width_mm": 86.0,
+    "double_column_width_mm": 177.8
+  },
+  "pitfalls": [
+    "必须使用 IEEE CSS 专用的 ieeeconf.cls（而非 IEEEtran.cls），且 PaperPlaza 对页边距与 Letter 纸型做机器自动硬检查。",
+    "终稿严禁带页码（需加 \\pagestyle{empty} 和 \\thispagestyle{empty}），否则无法通过 PDF 校验。"
+  ]
+}

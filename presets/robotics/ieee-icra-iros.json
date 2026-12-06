@@ -1,0 +1,29 @@
+{
+  "id": "ieee-icra-iros",
+  "extends": "ieee-tran",
+  "name": "IEEE ICRA / IEEE/RSJ IROS (Robotics Flagship Conferences)",
+  "name_zh": "IEEE 国际机器人与自动化会议 / 智能机器人与系统会议",
+  "short_name": "ICRA / IROS",
+  "aliases": ["ICRA", "IROS", "IEEE ICRA", "IEEE IROS"],
+  "domain": ["robotics"],
+  "venue_type": "conference",
+  "meta": {
+    "page_limit": "6 pages of technical content + unlimited pages for references (check annual CFP for final cap)",
+    "latex_class": "ieeeconf",
+    "official_url": "https://www.ieee-ras.org/conferences-workshops",
+    "template_links": {
+      "latex": "https://ras.papercept.net/conferences/support/tex.php",
+      "author_guide": "https://ras.papercept.net/conferences/support/support.php"
+    }
+  },
+  "layout": {
+    "paper_size": "Letter",
+    "single_column_width_mm": 86.0,
+    "double_column_width_mm": 177.8
+  },
+  "pitfalls": [
+    "必须使用 RAS PaperCept 官方 ieeeconf.cls，首页上边距与后续页边距有机器硬检测，严禁手动 \\vspace 破坏版心。",
+    "终稿必须去掉页码（\\pagestyle{empty}），并通过 IEEE PDF eXpress 或 PaperCept 内置字体嵌入校验。",
+    "强推荐附带 1–3 分钟 MP4 演示视频（通常 ≤ 10 MB），审稿人非常看重视频证据。"
+  ]
+}

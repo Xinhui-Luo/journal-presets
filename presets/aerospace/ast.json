@@ -1,0 +1,22 @@
+{
+  "id": "ast",
+  "extends": "elsevier-elsarticle",
+  "name": "Aerospace Science and Technology",
+  "name_zh": "航空航天科学与技术",
+  "short_name": "AST",
+  "aliases": ["Aerosp. Sci. Technol.", "AESCTE", "Elsevier AST"],
+  "domain": ["aerospace", "control"],
+  "meta": {
+    "issn": "1270-9638",
+    "page_limit": "No strict limit (typical 10–18 published pages)",
+    "official_url": "https://www.sciencedirect.com/journal/aerospace-science-and-technology",
+    "template_links": {
+      "author_guide": "https://www.sciencedirect.com/journal/aerospace-science-and-technology/publish/guide-for-authors"
+    }
+  },
+  "pitfalls": [
+    "AST 近年收稿量与退稿率双高，对纯套娃控制算法（缺乏真实飞行器约束/扰动工况）初审把关很严。",
+    "Elsevier 必备三件套：3–5 条 Highlights（≤ 85 字符/条）、CRediT 作者贡献、利益冲突声明。",
+    "图表建议按单栏 90 mm / 双栏 190 mm 制作矢量 PDF/EPS，确保曲线线条在缩放后仍清晰可辨。"
+  ]
+}

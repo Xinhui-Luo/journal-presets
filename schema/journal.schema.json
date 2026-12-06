@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Xinhui-Luo/journal-presets/schema/journal.schema.json",
+  "title": "Academic Journal Formatting Preset",
+  "description": "Machine-readable formatting specification for academic journals and conferences in Control, Robotics, and Aerospace.",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "short_name",
+    "domain",
+    "language",
+    "publisher",
+    "meta",
+    "layout",
+    "equation",
+    "table",
+    "figure",
+    "citation",
+    "pitfalls"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Unique lowercase slug identifier (e.g. ieee-tro, aiaa-jgcd, hkxb-cn)."
+    },
+    "extends": {
+      "type": "string",
+      "description": "Optional base family id under presets/_families/ (e.g. ieee-tran)."
+    },
+    "name": {
+      "type": "string",
+      "description": "Official full journal or conference name."
+    },
+    "name_zh": {
+      "type": "string",
+      "description": "Chinese name or common Chinese translation."
+    },
+    "short_name": {
+      "type": "string",
+      "description": "Standard abbreviation (e.g. IEEE T-RO, JGCD, 航空学报)."
+    },
+    "aliases": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Alternative names, acronyms, or search keywords."
+    },
+    "domain": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": ["control", "robotics", "aerospace", "general"]
+      }
+    },
+    "venue_type": {
+      "type": "string",
+      "enum": ["journal", "conference", "thesis"]
+    },
+    "language": {
+      "type": "string",
+      "enum": ["en", "zh", "zh-en"]
+    },
+    "publisher": {
+      "type": "string"
+    },
+    "meta": {
+      "type": "object",
+      "required": ["review_model", "official_url", "template_links"],
+      "properties": {
+        "issn": { "type": "string" },
+        "review_model": {
+          "type": "string",
+          "enum": ["single-blind", "double-blind", "open", "varies"]
+        },
+        "page_limit": { "type": "string" },
+        "latex_class": { "type": "string" },
+        "official_url": { "type": "string" },
+        "template_links": {
+          "type": "object",
+          "properties": {
+            "latex": { "type": "string" },
+            "word": { "type": "string" },
+            "overleaf": { "type": "string" },
+            "author_guide": { "type": "string" }
+          }
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "required": ["paper_size", "columns", "single_column_width_mm", "double_column_width_mm", "body_font_en", "body_font_size_pt"],
+      "properties": {
+        "paper_size": { "type": "string", "enum": ["Letter", "A4", "Letter/A4"] },
+        "columns": { "type": "integer", "enum": [1, 2] },
+        "draft_columns": { "type": "integer", "enum": [1, 2] },
+        "single_column_width_mm": { "type": "number", "minimum": 40, "maximum": 200 },
+        "double_column_width_mm": { "type": "number", "minimum": 80, "maximum": 220 },
+        "body_font_en": { "type": "string" },
+        "body_font_zh": { "type": "string" },
+        "body_font_size_pt": { "type": "number", "minimum": 6, "maximum": 16 }
+      }
+    },
+    "equation": {
+      "type": "object",
+      "required": ["font_en", "font_size_pt", "numbering_style", "inline_ref_style"],
+      "properties": {
+        "font_en": { "type": "string" },
+        "font_zh": { "type": "string" },
+        "font_size_pt": { "type": "number", "minimum": 6, "maximum": 16 },
+        "numbering_style": { "type": "string" },
+        "inline_ref_style": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "table": {
+      "type": "object",
+      "required": ["style", "top_bottom_rule_pt", "mid_rule_pt", "font_size_pt", "caption_position", "caption_format"],
+      "properties": {
+        "style": { "type": "string", "enum": ["three-line", "booktabs", "ieee-three-line", "custom"] },
+        "top_bottom_rule_pt": { "type": "number" },
+        "mid_rule_pt": { "type": "number" },
+        "font_en": { "type": "string" },
+        "font_zh": { "type": "string" },
+        "font_size_pt": { "type": "number", "minimum": 6, "maximum": 14 },
+        "caption_position": { "type": "string", "enum": ["top", "bottom"] },
+        "caption_format": { "type": "string" },
+        "bilingual_caption": { "type": "boolean" },
+        "header_bold": { "type": "boolean" },
+        "notes": { "type": "string" }
+      }
+    },
+    "figure": {
+      "type": "object",
+      "required": ["recommended_fonts", "min_font_size_pt", "min_dpi_raster", "vector_formats", "caption_position", "caption_format"],
+      "properties": {
+        "recommended_fonts": { "type": "array", "items": { "type": "string" } },
+        "min_font_size_pt": { "type": "number", "minimum": 4, "maximum": 12 },
+        "min_dpi_raster": { "type": "integer", "minimum": 150, "maximum": 1200 },
+        "min_dpi_lineart": { "type": "integer", "minimum": 300, "maximum": 1200 },
+        "vector_formats": { "type": "array", "items": { "type": "string" } },
+        "caption_position": { "type": "string", "enum": ["bottom", "top"] },
+        "caption_format": { "type": "string" },
+        "bilingual_caption": { "type": "boolean" },
+        "color_policy": { "type": "string" }
+      }
+    },
+    "citation": {
+      "type": "object",
+      "required": ["style_name", "in_text_format", "order"],
+      "properties": {
+        "style_name": { "type": "string" },
+        "csl": { "type": "string" },
+        "bst": { "type": "string" },
+        "in_text_format": { "type": "string" },
+        "order": { "type": "string", "enum": ["citation-order", "alphabetical"] },
+        "doi_required": { "type": "boolean" }
+      }
+    },
+    "pitfalls": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" },
+      "description": "High-frequency formatting or desk-reject pitfalls specific to this venue."
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "_family_id": "aiaa-journal",
+  "_description": "Base formatting specification for AIAA journals (JGCD, AIAA Journal, JSR) using new-aiaa.",
+  "venue_type": "journal",
+  "language": "en",
+  "publisher": "AIAA",
+  "meta": {
+    "review_model": "single-blind",
+    "latex_class": "new-aiaa",
+    "template_links": {
+      "latex": "https://www.aiaa.org/publications/publish-with-aiaa/Author-Kit",
+      "overleaf": "https://www.overleaf.com/latex/templates/latex-template-for-american-institute-of-aeronautics-and-astronautics-aiaa-technical-papers/fbmvqkbgdqbz",
+      "author_guide": "https://www.aiaa.org/publications/journals/Journal-Author"
+    }
+  },
+  "layout": {
+    "paper_size": "Letter",
+    "columns": 2,
+    "draft_columns": 1,
+    "single_column_width_mm": 84.0,
+    "double_column_width_mm": 175.0,
+    "body_font_en": "Times New Roman",
+    "body_font_size_pt": 10
+  },
+  "equation": {
+    "font_en": "Times New Roman",
+    "font_size_pt": 10,
+    "numbering_style": "(1)",
+    "inline_ref_style": "Eq. (1) ('Equation (1)' at sentence start)",
+    "notes": "Include Nomenclature section right after abstract when using many symbols."
+  },
+  "table": {
+    "style": "three-line",
+    "top_bottom_rule_pt": 1.0,
+    "mid_rule_pt": 0.5,
+    "font_en": "Times New Roman",
+    "font_size_pt": 9,
+    "caption_position": "top",
+    "caption_format": "Table 1 Caption text",
+    "bilingual_caption": false,
+    "header_bold": true,
+    "notes": "Centered caption above table; avoid vertical lines."
+  },
+  "figure": {
+    "recommended_fonts": ["Times New Roman", "Arial", "Helvetica"],
+    "min_font_size_pt": 8,
+    "min_dpi_raster": 300,
+    "min_dpi_lineart": 600,
+    "vector_formats": ["EPS", "PDF"],
+    "caption_position": "bottom",
+    "caption_format": "Fig. 1 Caption text.",
+    "bilingual_caption": false,
+    "color_policy": "Color is free online; verify grayscale legibility."
+  },
+  "citation": {
+    "style_name": "AIAA",
+    "csl": "american-institute-of-aeronautics-and-astronautics",
+    "bst": "new-aiaa",
+    "in_text_format": "[1] (superscript or bracketed per new-aiaa)",
+    "order": "citation-order",
+    "doi_required": true
+  },
+  "pitfalls": [
+    "AIAA 期刊初稿强烈建议使用单栏双倍行距（\\documentclass[journal]{new-aiaa}）并附带 Nomenclature 符号表。",
+    "AIAA 参考文献必须包含 DOI，且正文引用按出现顺序编号。",
+    "摘要长度通常严格限制在 100–200 词（不含公式和参考文献引用）。"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "yhxb-cn",
+  "extends": "cn-gbt7714",
+  "name": "宇航学报 (Journal of Astronautics)",
+  "name_zh": "宇航学报",
+  "short_name": "宇航学报",
+  "aliases": ["YHXB", "Journal of Astronautics", "yuhangxuebao"],
+  "domain": ["aerospace", "control"],
+  "publisher": "中国宇航学会",
+  "meta": {
+    "issn": "1000-1328",
+    "review_model": "double-blind",
+    "page_limit": "一般 8–12 页（双栏）",
+    "latex_class": "宇航学报官方 Word 模板",
+    "official_url": "https://www.yhxb.org.cn/",
+    "template_links": {
+      "word": "https://www.yhxb.org.cn/",
+      "author_guide": "https://www.yhxb.org.cn/"
+    }
+  },
+  "pitfalls": [
+    "航天领域权威中文 EI 期刊，初审双盲须彻底脱敏（正文、致谢、基金号及文档属性作者）。",
+    "要求中英文双语图表题、严格三线表及 SI 单位，仿真工况须给出完整航天器质量/惯量/轨道初值参数表。"
+  ]
+}

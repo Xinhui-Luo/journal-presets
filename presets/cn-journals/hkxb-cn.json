@@ -1,0 +1,27 @@
+{
+  "id": "hkxb-cn",
+  "extends": "cn-gbt7714",
+  "name": "航空学报 (Acta Aeronautica et Astronautica Sinica)",
+  "name_zh": "航空学报",
+  "short_name": "航空学报",
+  "aliases": ["HKXB", "AAAS", "Acta Aeronautica et Astronautica Sinica", "hangkongxuebao"],
+  "domain": ["aerospace", "control"],
+  "publisher": "中国航空学会 / 北京航空航天大学",
+  "meta": {
+    "issn": "1000-6893",
+    "review_model": "double-blind",
+    "page_limit": "研究论文一般 10–16 页（双栏）",
+    "latex_class": "航空学报官方 Word / LaTeX 模板",
+    "official_url": "https://hkxb.buaa.edu.cn/",
+    "template_links": {
+      "word": "https://hkxb.buaa.edu.cn/",
+      "latex": "https://hkxb.buaa.edu.cn/",
+      "author_guide": "https://hkxb.buaa.edu.cn/"
+    }
+  },
+  "pitfalls": [
+    "国内航空航天旗舰中文 EI 期刊，要求中英文双语图题/表题，且英文摘要需详尽（常要求 200–350 词，覆盖目的、方法、关键定量结果与结论）。",
+    "图内文字、坐标轴标签建议直接用英文或中英规范符号+SI 单位（量/单位格式），严禁截屏低清图。",
+    "所有中文参考文献均须附对应英文译文，并严格按 GB/T 7714-2015 排版。"
+  ]
+}
