@@ -61,7 +61,7 @@
   },
   "pitfalls": [
     "Elsevier 大多数期刊要求单独提交 3–5 条 Highlights（每条 ≤ 85 字符含空格）。",
-    "初稿通常建议单栏（review/preprint）方便审稿人阅读，终稿排版宽度按单栏 90 mm / 双栏 190 mm 准备插图。",
+    "插图按目标期刊单/双栏物理宽度制作矢量图（PDF/EPS），线条图分辨率 ≥ 1000 DPI，避免直接截图。",
     "需提供 CRediT author statement 与 Declaration of Competing Interest。"
   ]
 }

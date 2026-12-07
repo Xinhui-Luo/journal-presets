@@ -15,8 +15,8 @@
     }
   },
   "citation": {
-    "style_name": "APA / Author-Year",
-    "csl": "apa",
+    "style_name": "Elsevier Harvard (Author-Date)",
+    "csl": "elsevier-harvard",
     "bst": "elsarticle-harv",
     "in_text_format": "(Smith, 2024)",
     "order": "alphabetical",
@@ -24,6 +24,6 @@
   },
   "pitfalls": [
     "CEP 强调工业/工程实际应用背景，纯数学证明缺乏实验台或工业工况验证的稿件拒稿率很高。",
-    "参考文献采用 Author-Year 风格（elsarticle-harv），需附带 3–5 条 Highlights。"
+    "参考文献采用 Elsevier Harvard Author-Date 风格（elsarticle-harv），切勿误用数字编号样式。"
   ]
 }

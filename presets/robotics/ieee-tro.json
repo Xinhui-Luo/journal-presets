@@ -8,7 +8,7 @@
   "domain": ["robotics"],
   "meta": {
     "issn": "1552-3098",
-    "page_limit": "Regular paper: up to 20 pages (overlength fee typically above 16); Short paper: 8 pages",
+    "page_limit": "Regular paper: up to 18 pages initial submission / 20 pages final (mandatory overlength fee above 12 pages; Short Paper discontinued May 2020)",
     "latex_class": "IEEEtran (journal / twocolumn)",
     "official_url": "https://www.ieee-ras.org/publications/t-ro",
     "template_links": {
@@ -16,6 +16,7 @@
     }
   },
   "pitfalls": [
+    "T-RO 常规论文初稿上限 18 页、终稿上限 20 页，超过 12 页即收取强制超页费；Short Paper 栏目已于 2020 年 5 月停止接收。",
     "T-RO 极度重视真实机器人硬件实验与可复现性，建议同时上传 MP4 演示视频（≤ 10 MB，H.264 编码）与开源代码链接。",
     "如果由 ICRA/IROS 会议论文扩展而来，必须提供至少 30% 以上实质性新增内容，并随附详细的 Conference-to-Journal 差异说明信。",
     "所有对比表格中的最佳指标与方差（mean ± std）需交代清楚实验次数与硬件算力平台。"

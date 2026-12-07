@@ -63,6 +63,6 @@
   "pitfalls": [
     "IEEE 正文引用公式直接写 (1) 而非 Eq. (1)，仅在句首写 Equation (1)。",
     "IEEE 表格标题必须在表上方且使用罗马数字（TABLE I），切勿写成 Table 1。",
-    "插图必须嵌入全部字体（PDF Type 1/TrueType），避免 IEEE PDF eXpress 校验报错。"
+    "插图必须嵌入全部字体（PDF Type 1/TrueType），避免 IEEE PDF eXpress 或投稿系统 PDF 校验报错。"
   ]
 }

@@ -13,6 +13,7 @@
     "official_url": "https://ieeecss.org/conferences",
     "template_links": {
       "latex": "https://css.paperplaza.net/conferences/support/tex.php",
+      "word": "https://css.paperplaza.net/conferences/support/word.php",
       "author_guide": "https://css.paperplaza.net/conferences/support/support.php"
     }
   },

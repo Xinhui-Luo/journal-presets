@@ -61,7 +61,7 @@
     "doi_required": true
   },
   "pitfalls": [
-    "AIAA 期刊初稿强烈建议使用单栏双倍行距（\\documentclass[journal]{new-aiaa}）并附带 Nomenclature 符号表。",
+    "AIAA 期刊初稿通常使用单栏双倍行距模板（\\documentclass[journal]{new-aiaa}），符号较多时附带 Nomenclature 符号表。",
     "AIAA 参考文献必须包含 DOI，且正文引用按出现顺序编号。",
     "摘要长度通常严格限制在 100–200 词（不含公式和参考文献引用）。"
   ]

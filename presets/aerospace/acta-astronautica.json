@@ -15,7 +15,6 @@
     }
   },
   "pitfalls": [
-    "Acta Astronautica 面向空间任务、轨道力学、航天器控制与深空探测，需明确交代具体航天任务背景与约束。",
-    "遵循 Elsevier elsarticle 规范，需提交 Highlights 与伦理/利益冲突声明。"
+    "Acta Astronautica 面向空间任务、轨道力学、航天器控制与深空探测，需明确交代具体航天任务背景与约束。"
   ]
 }

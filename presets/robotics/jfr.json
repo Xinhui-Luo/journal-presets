@@ -49,11 +49,12 @@
     "min_font_size_pt": 8,
     "min_dpi_raster": 300,
     "min_dpi_lineart": 600,
-    "vector_formats": ["EPS", "PDF", "TIFF"],
+    "vector_formats": ["EPS", "PDF"],
     "caption_position": "bottom",
     "caption_format": "FIGURE 1 Caption text.",
     "bilingual_caption": false,
-    "color_policy": "Free online color; real-world outdoor/field photos strongly valued."
+    "color_policy": "Free online color; real-world outdoor/field photos strongly valued.",
+    "notes": "Use EPS or PDF for vector graphics; use high-resolution TIFF (>=300 DPI) for raster/field photographs."
   },
   "citation": {
     "style_name": "APA (Author-Year)",

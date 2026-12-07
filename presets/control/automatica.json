@@ -24,14 +24,14 @@
   "citation": {
     "style_name": "Harvard (Author-Year)",
     "csl": "elsevier-harvard",
-    "bst": "agsm / plain",
+    "bst": "agsm",
     "in_text_format": "(Smith, 2024)",
     "order": "alphabetical",
     "doi_required": false
   },
   "pitfalls": [
     "Automatica 使用专用的 autart.cls（而非通用 elsarticle.cls），且初稿通常直接按双栏提交以便核对页数。",
-    "参考文献为 Author-Year（Harvard 风格），而非数字编号，切勿套用 elsarticle-num。",
-    "投稿系统为 PaperPlaza（与 IEEE CSS 相同），而非 Elsevier Editorial Manager。"
+    "参考文献为 Author-Year（Harvard 风格，使用 agsm.bst），而非数字编号，切勿套用 elsarticle-num。",
+    "投稿系统为 Elsevier Editorial Manager（经由 autsubmit.com 入口提交），区别于使用 PaperCept 的 IFAC 会议，也并非 IEEE CSS PaperPlaza。"
   ]
 }

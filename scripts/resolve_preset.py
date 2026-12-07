@@ -20,16 +20,47 @@ PRESETS_DIR = REPO_ROOT / "presets"
 FAMILIES_DIR = PRESETS_DIR / "_families"
 
 
+ADDITIVE_LIST_KEYS = frozenset({"pitfalls"})
+
+
+def _strip_internal(obj: Any) -> Any:
+    """Recursively strip underscore-prefixed internal keys from dicts."""
+    if isinstance(obj, dict):
+        return {k: _strip_internal(v) for k, v in obj.items() if not k.startswith("_")}
+    if isinstance(obj, list):
+        return [_strip_internal(item) for item in obj]
+    return copy.deepcopy(obj)
+
+
+def _merge_unique_list(primary: list[Any], secondary: list[Any]) -> list[Any]:
+    """Concatenate two lists preserving order and removing exact duplicates."""
+    merged: list[Any] = []
+    for item in (*primary, *secondary):
+        if item not in merged:
+            merged.append(copy.deepcopy(item))
+    return merged
+
+
 def deep_merge(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any]:
-    """Recursively merge override onto base (dicts merge, lists/scalars replace)."""
-    merged = copy.deepcopy(base)
+    """Recursively merge override onto base.
+
+    Dicts merge recursively, additive list keys (pitfalls) keep child specifics first
+    followed by unique base entries, and other lists/scalars replace.
+    """
+    merged = _strip_internal(base)
     for key, value in override.items():
         if key.startswith("_"):
             continue
         if isinstance(value, dict) and isinstance(merged.get(key), dict):
             merged[key] = deep_merge(merged[key], value)
+        elif (
+            key in ADDITIVE_LIST_KEYS
+            and isinstance(value, list)
+            and isinstance(merged.get(key), list)
+        ):
+            merged[key] = _merge_unique_list(_strip_internal(value), merged[key])
         else:
-            merged[key] = copy.deepcopy(value)
+            merged[key] = _strip_internal(value)
     return merged
 
 
@@ -42,8 +73,7 @@ def load_family(family_id: str) -> dict[str, Any]:
     family_path = FAMILIES_DIR / f"{family_id}.json"
     if not family_path.exists():
         raise FileNotFoundError(f"Base family '{family_id}' not found at {family_path}")
-    raw = load_json(family_path)
-    return {k: v for k, v in raw.items() if not k.startswith("_")}
+    return _strip_internal(load_json(family_path))
 
 
 def iter_preset_files() -> list[Path]:
@@ -62,7 +92,7 @@ def resolve_file(path: Path) -> dict[str, Any]:
         base = load_family(extends)
         resolved = deep_merge(base, raw)
     else:
-        resolved = copy.deepcopy(raw)
+        resolved = _strip_internal(raw)
     resolved["_source_file"] = str(path.relative_to(REPO_ROOT).as_posix())
     return resolved
 
@@ -74,31 +104,31 @@ def load_all_presets() -> list[dict[str, Any]]:
 def find_preset(query: str, presets: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     all_presets = presets if presets is not None else load_all_presets()
     q = query.strip().lower()
+    if not q:
+        raise KeyError(f"No preset found matching empty query '{query}'. Run 'list' to see available IDs.")
 
     # 1. Exact id match
     for p in all_presets:
         if p["id"].lower() == q:
             return p
 
-    # 2. Exact short_name or alias match
+    # 2. Exact short_name, name, name_zh, or alias match
     for p in all_presets:
-        candidates = [p.get("short_name", ""), p.get("name_zh", "")] + p.get("aliases", [])
+        candidates = [p.get("short_name", ""), p.get("name", ""), p.get("name_zh", "")] + p.get("aliases", [])
         if any(c.strip().lower() == q for c in candidates if c):
             return p
 
-    # 3. Substring match on id / short_name / name / name_zh / aliases
+    # 3. Substring match on individual searchable fields (avoiding synthetic join delimiters)
     matches = []
     for p in all_presets:
-        haystack = " | ".join(
-            [
-                p["id"],
-                p.get("short_name", ""),
-                p.get("name", ""),
-                p.get("name_zh", ""),
-                *p.get("aliases", []),
-            ]
-        ).lower()
-        if q in haystack:
+        fields = [
+            p["id"],
+            p.get("short_name", ""),
+            p.get("name", ""),
+            p.get("name_zh", ""),
+            *p.get("aliases", []),
+        ]
+        if any(q in field.lower() for field in fields if field):
             matches.append(p)
 
     if len(matches) == 1:

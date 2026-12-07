@@ -8,15 +8,18 @@
   "domain": ["aerospace", "control"],
   "meta": {
     "issn": "0018-9251",
-    "page_limit": "Regular paper: 12 pages included (overlength fee above 12); Correspondence: 6 pages",
-    "latex_class": "IEEEtran (journal / twocolumn)",
+    "page_limit": "Regular paper: 10 pages included (mandatory overlength fee $200/page above 10); Correspondence: 6 pages",
+    "latex_class": "IEEEtaes (journal / twocolumn)",
     "official_url": "https://ieee-aess.org/publications/transactions-taes",
     "template_links": {
       "author_guide": "https://ieee-aess.org/publications/transactions-taes/author-information"
     }
   },
+  "citation": {
+    "bst": "IEEEtaes"
+  },
   "pitfalls": [
-    "TAES 对导航、雷达、目标跟踪、飞控电子系统尤为友好，建议初稿直接采用 IEEEtran 双栏模板以准确把控 12 页以内。",
-    "遵循 IEEE 表格罗马数字编号（TABLE I）与正文公式直引 (1) 规范，并注意附带作者 Biography（录用终稿阶段）。"
+    "TAES 须使用专用的 IEEEtaes.cls 与 IEEEtaes.bst 模板（而非通用 IEEEtran.cls）；常规论文包含 10 页，超过 10 页须缴纳 $200/页的强制超页费，Correspondence 上限 6 页。",
+    "TAES 对导航、雷达、目标跟踪、飞控电子系统尤为友好，录用终稿阶段需附带作者 Biography 与照片。"
   ]
 }

@@ -8,7 +8,7 @@
   "domain": ["control", "robotics"],
   "meta": {
     "issn": "1083-4435",
-    "page_limit": "Regular paper: 12 pages (overlength fee above 10); Focused Section / Short paper: 6–8 pages",
+    "page_limit": "Regular paper: 8 pages included (overlength fee above 8, max 12; initial >11 pages risks return without review); Short paper: 4 pages included (max 6 with fee)",
     "latex_class": "IEEEtran (journal / twocolumn)",
     "official_url": "https://www.ieee-asme-mechatronics.info/",
     "template_links": {
@@ -17,6 +17,6 @@
   },
   "pitfalls": [
     "TMECH 要求机电系统集成与实物实验验证，且必须在引言明确点出“机械 + 电子 + 控制/智能”的机电耦合贡献。",
-    "常规论文超过 10 页收超页费，终稿硬上限一般为 12 页；建议附带高质量实物演示视频作为补充材料。"
+    "常规论文包含 8 页，超过 8 页收取超页费、终稿硬上限 12 页（初稿超过 11 页可能不经审稿直接退回）；Short paper 包含 4 页（付费上限 6 页）；建议附带高质量实物演示视频作为补充材料。"
   ]
 }

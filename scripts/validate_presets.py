@@ -1,134 +1,222 @@
 #!/usr/bin/env python3
-"""Zero-dependency validator for all journal presets against schema/journal.schema.json."""
+"""Zero-dependency schema-driven validator for all journal presets and base families."""
 
 from __future__ import annotations
 
-import json
+import math
 import re
 import sys
-from pathlib import Path
 from typing import Any
 
 from resolve_preset import FAMILIES_DIR, REPO_ROOT, iter_preset_files, load_json, resolve_file
 
 SCHEMA_PATH = REPO_ROOT / "schema" / "journal.schema.json"
 
-REQUIRED_TOP = [
-    "id",
-    "name",
-    "short_name",
-    "domain",
-    "language",
-    "publisher",
-    "meta",
-    "layout",
-    "equation",
-    "table",
-    "figure",
-    "citation",
-    "pitfalls",
-]
 
-VALID_DOMAINS = {"control", "robotics", "aerospace", "general"}
-VALID_LANGUAGES = {"en", "zh", "zh-en"}
-VALID_REVIEW_MODELS = {"single-blind", "double-blind", "open", "varies"}
-VALID_PAPER_SIZES = {"Letter", "A4", "Letter/A4"}
-VALID_TABLE_STYLES = {"three-line", "booktabs", "ieee-three-line", "custom"}
-VALID_ORDERS = {"citation-order", "alphabetical"}
+def _is_int(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
 
 
-def validate_preset(data: dict[str, Any], rel_path: str) -> list[str]:
+def _is_number(value: Any) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def _matches_type(value: Any, expected_type: str) -> bool:
+    if expected_type == "object":
+        return isinstance(value, dict)
+    if expected_type == "array":
+        return isinstance(value, list)
+    if expected_type == "string":
+        return isinstance(value, str)
+    if expected_type == "boolean":
+        return isinstance(value, bool)
+    if expected_type == "integer":
+        return _is_int(value)
+    if expected_type == "number":
+        return _is_number(value)
+    if expected_type == "null":
+        return value is None
+    return False
+
+
+def _in_enum(value: Any, allowed: list[Any]) -> bool:
+    for option in allowed:
+        if isinstance(value, bool) != isinstance(option, bool):
+            continue
+        if value == option:
+            return True
+    return False
+
+
+def load_schema() -> dict[str, Any]:
+    return load_json(SCHEMA_PATH)
+
+
+def validate_against_schema(
+    value: Any,
+    schema: dict[str, Any],
+    rel_path: str,
+    field_path: str = "",
+    *,
+    check_required: bool = True,
+) -> list[str]:
+    """Recursively validate a JSON value against a JSON Schema subset using stdlib only."""
     errors: list[str] = []
+    loc = field_path or "<root>"
 
-    for field in REQUIRED_TOP:
-        if field not in data:
-            errors.append(f"{rel_path}: missing required top-level field '{field}'")
+    expected_type = schema.get("type")
+    if expected_type is not None:
+        allowed_types = expected_type if isinstance(expected_type, list) else [expected_type]
+        if not any(_matches_type(value, t) for t in allowed_types):
+            errors.append(
+                f"{rel_path}: {loc} expected type '{expected_type}', got {type(value).__name__} ({value!r})"
+            )
+            return errors
 
-    if errors:
-        return errors
+    if "enum" in schema and not _in_enum(value, schema["enum"]):
+        errors.append(f"{rel_path}: {loc} value {value!r} not in allowed enum {schema['enum']}")
 
-    if not re.match(r"^[a-z0-9][a-z0-9-]*$", str(data["id"])):
-        errors.append(f"{rel_path}: invalid id '{data['id']}'")
+    if isinstance(value, str):
+        if "minLength" in schema and len(value) < schema["minLength"]:
+            errors.append(f"{rel_path}: {loc} must have length >= {schema['minLength']}")
+        if "pattern" in schema and re.search(schema["pattern"], value) is None:
+            errors.append(f"{rel_path}: {loc} value {value!r} does not match pattern {schema['pattern']!r}")
 
-    if not isinstance(data["domain"], list) or not data["domain"]:
-        errors.append(f"{rel_path}: 'domain' must be a non-empty list")
-    else:
-        for d in data["domain"]:
-            if d not in VALID_DOMAINS:
-                errors.append(f"{rel_path}: invalid domain '{d}'")
+    if _is_number(value):
+        if "minimum" in schema and value < schema["minimum"]:
+            errors.append(f"{rel_path}: {loc} value {value} is below minimum {schema['minimum']}")
+        if "maximum" in schema and value > schema["maximum"]:
+            errors.append(f"{rel_path}: {loc} value {value} exceeds maximum {schema['maximum']}")
 
-    if data["language"] not in VALID_LANGUAGES:
-        errors.append(f"{rel_path}: invalid language '{data['language']}'")
+    if isinstance(value, list):
+        if "minItems" in schema and len(value) < schema["minItems"]:
+            errors.append(f"{rel_path}: {loc} must have at least {schema['minItems']} item(s)")
+        item_schema = schema.get("items")
+        if isinstance(item_schema, dict):
+            for idx, item in enumerate(value):
+                item_path = f"{field_path}[{idx}]" if field_path else f"[{idx}]"
+                errors.extend(
+                    validate_against_schema(
+                        item,
+                        item_schema,
+                        rel_path,
+                        item_path,
+                        check_required=check_required,
+                    )
+                )
 
-    meta = data["meta"]
-    if meta.get("review_model") not in VALID_REVIEW_MODELS:
-        errors.append(f"{rel_path}: invalid meta.review_model '{meta.get('review_model')}'")
-    if not str(meta.get("official_url", "")).startswith(("http://", "https://")):
-        errors.append(f"{rel_path}: meta.official_url must start with http(s)://")
+    if isinstance(value, dict):
+        if check_required:
+            for req in schema.get("required", []):
+                if req not in value:
+                    req_path = f"{field_path}.{req}" if field_path else req
+                    errors.append(f"{rel_path}: missing required field '{req_path}'")
 
-    layout = data["layout"]
-    if layout.get("paper_size") not in VALID_PAPER_SIZES:
-        errors.append(f"{rel_path}: invalid layout.paper_size '{layout.get('paper_size')}'")
-    if layout.get("columns") not in (1, 2):
-        errors.append(f"{rel_path}: layout.columns must be 1 or 2")
-    for k in ("single_column_width_mm", "double_column_width_mm", "body_font_size_pt"):
-        if not isinstance(layout.get(k), (int, float)):
-            errors.append(f"{rel_path}: layout.{k} must be numeric")
+        props = schema.get("properties", {})
+        if schema.get("additionalProperties") is False:
+            for key in value:
+                if key not in props:
+                    extra_path = f"{field_path}.{key}" if field_path else key
+                    errors.append(f"{rel_path}: unexpected property '{extra_path}'")
 
-    eq = data["equation"]
-    for k in ("font_en", "numbering_style", "inline_ref_style"):
-        if not eq.get(k):
-            errors.append(f"{rel_path}: equation.{k} is required")
-    if not isinstance(eq.get("font_size_pt"), (int, float)):
-        errors.append(f"{rel_path}: equation.font_size_pt must be numeric")
+        for key, prop_schema in props.items():
+            if key in value and isinstance(prop_schema, dict):
+                child_path = f"{field_path}.{key}" if field_path else key
+                errors.extend(
+                    validate_against_schema(
+                        value[key],
+                        prop_schema,
+                        rel_path,
+                        child_path,
+                        check_required=check_required,
+                    )
+                )
 
-    tab = data["table"]
-    if tab.get("style") not in VALID_TABLE_STYLES:
-        errors.append(f"{rel_path}: invalid table.style '{tab.get('style')}'")
-    if tab.get("caption_position") not in ("top", "bottom"):
-        errors.append(f"{rel_path}: invalid table.caption_position '{tab.get('caption_position')}'")
-    for k in ("top_bottom_rule_pt", "mid_rule_pt", "font_size_pt"):
-        if not isinstance(tab.get(k), (int, float)):
-            errors.append(f"{rel_path}: table.{k} must be numeric")
+    return errors
 
-    fig = data["figure"]
-    if not isinstance(fig.get("recommended_fonts"), list) or not fig["recommended_fonts"]:
-        errors.append(f"{rel_path}: figure.recommended_fonts must be a non-empty list")
-    if not isinstance(fig.get("vector_formats"), list) or not fig["vector_formats"]:
-        errors.append(f"{rel_path}: figure.vector_formats must be a non-empty list")
-    if fig.get("caption_position") not in ("top", "bottom"):
-        errors.append(f"{rel_path}: invalid figure.caption_position '{fig.get('caption_position')}'")
 
-    cit = data["citation"]
-    if cit.get("order") not in VALID_ORDERS:
-        errors.append(f"{rel_path}: invalid citation.order '{cit.get('order')}'")
-    for k in ("style_name", "in_text_format"):
-        if not cit.get(k):
-            errors.append(f"{rel_path}: citation.{k} is required")
+def _validate_layout_semantics(data: dict[str, Any], rel_path: str) -> list[str]:
+    errors: list[str] = []
+    layout = data.get("layout")
+    if isinstance(layout, dict):
+        single = layout.get("single_column_width_mm")
+        double = layout.get("double_column_width_mm")
+        if _is_number(single) and _is_number(double) and double < single:
+            errors.append(
+                f"{rel_path}: layout.double_column_width_mm ({double}) must be >= "
+                f"layout.single_column_width_mm ({single})"
+            )
+    return errors
 
-    if not isinstance(data["pitfalls"], list) or not data["pitfalls"]:
-        errors.append(f"{rel_path}: pitfalls must be a non-empty list")
 
+def validate_family(
+    raw: dict[str, Any],
+    family_stem: str,
+    rel_path: str,
+    schema: dict[str, Any] | None = None,
+) -> list[str]:
+    """Validate a base family JSON file against the schema without requiring child-only fields."""
+    errors: list[str] = []
+    if not isinstance(raw, dict):
+        return [f"{rel_path}: family preset must be a JSON object"]
+
+    active_schema = schema if schema is not None else load_schema()
+
+    family_id = raw.get("_family_id")
+    if not isinstance(family_id, str) or not re.match(r"^[a-z0-9][a-z0-9-]*$", family_id):
+        errors.append(f"{rel_path}: missing or invalid '_family_id'")
+    elif family_id != family_stem:
+        errors.append(f"{rel_path}: _family_id '{family_id}' does not match filename stem '{family_stem}'")
+
+    if "_description" in raw and (not isinstance(raw["_description"], str) or not raw["_description"].strip()):
+        errors.append(f"{rel_path}: '_description' must be a non-empty string")
+
+    body = {k: v for k, v in raw.items() if k not in ("_family_id", "_description")}
+    errors.extend(validate_against_schema(body, active_schema, rel_path, check_required=False))
+    errors.extend(_validate_layout_semantics(body, rel_path))
+    return errors
+
+
+def validate_preset(
+    data: dict[str, Any],
+    rel_path: str,
+    schema: dict[str, Any] | None = None,
+) -> list[str]:
+    """Validate a single resolved preset against journal.schema.json and semantic rules."""
+    if not isinstance(data, dict):
+        return [f"{rel_path}: preset must be a JSON object"]
+
+    active_schema = schema if schema is not None else load_schema()
+    clean = {k: v for k, v in data.items() if k != "_source_file"}
+
+    errors = validate_against_schema(clean, active_schema, rel_path, check_required=True)
+    errors.extend(_validate_layout_semantics(clean, rel_path))
     return errors
 
 
 def validate_all() -> tuple[int, list[str]]:
     errors: list[str] = []
 
-    # Check schema file itself is valid JSON
+    # Load schema file itself
     try:
-        load_json(SCHEMA_PATH)
+        schema = load_schema()
     except Exception as exc:
-        errors.append(f"schema/journal.schema.json invalid JSON: {exc}")
+        return 0, [f"schema/journal.schema.json invalid JSON: {exc}"]
 
-    # Check family JSON files parse cleanly
+    # Validate base family JSON files against schema (partial / non-required mode)
     for fam in sorted(FAMILIES_DIR.glob("*.json")):
+        rel_fam = fam.relative_to(REPO_ROOT).as_posix()
         try:
-            load_json(fam)
+            raw_fam = load_json(fam)
         except Exception as exc:
-            errors.append(f"{fam.relative_to(REPO_ROOT)}: invalid JSON: {exc}")
+            errors.append(f"{rel_fam}: invalid JSON: {exc}")
+            continue
+        errors.extend(validate_family(raw_fam, fam.stem, rel_fam, schema=schema))
 
     seen_ids: dict[str, str] = {}
+    seen_short_names: dict[str, str] = {}
+    seen_aliases: dict[str, str] = {}
+
     files = iter_preset_files()
     for path in files:
         rel = path.relative_to(REPO_ROOT).as_posix()
@@ -139,16 +227,44 @@ def validate_all() -> tuple[int, list[str]]:
             continue
 
         pid = resolved.get("id")
-        if pid in seen_ids:
-            errors.append(f"{rel}: duplicate id '{pid}' (already defined in {seen_ids[pid]})")
-        elif isinstance(pid, str):
-            seen_ids[pid] = rel
-
-        # Ensure filename stem matches id
+        if isinstance(pid, str):
+            pid_key = pid.lower()
+            if pid_key in seen_ids:
+                errors.append(f"{rel}: duplicate id '{pid}' (already defined in {seen_ids[pid_key]})")
+            else:
+                seen_ids[pid_key] = rel
         if path.stem != pid:
             errors.append(f"{rel}: filename stem '{path.stem}' does not match id '{pid}'")
 
-        errors.extend(validate_preset(resolved, rel))
+        short_name = resolved.get("short_name")
+        if isinstance(short_name, str) and short_name.strip():
+            sn_key = short_name.strip().lower()
+            if sn_key in seen_short_names:
+                errors.append(
+                    f"{rel}: duplicate short_name '{short_name}' (already defined in {seen_short_names[sn_key]})"
+                )
+            else:
+                seen_short_names[sn_key] = rel
+
+        aliases = resolved.get("aliases")
+        if isinstance(aliases, list):
+            local_aliases: set[str] = set()
+            for alias in aliases:
+                if not isinstance(alias, str) or not alias.strip():
+                    continue
+                al_key = alias.strip().lower()
+                if al_key in local_aliases:
+                    errors.append(f"{rel}: duplicate alias '{alias}' within preset")
+                else:
+                    local_aliases.add(al_key)
+                if al_key in seen_aliases:
+                    errors.append(
+                        f"{rel}: duplicate alias '{alias}' (already defined in {seen_aliases[al_key]})"
+                    )
+                else:
+                    seen_aliases[al_key] = rel
+
+        errors.extend(validate_preset(resolved, rel, schema=schema))
 
     return len(files), errors
 
