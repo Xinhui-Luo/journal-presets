@@ -162,14 +162,19 @@
     "citation": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["style_name", "in_text_format", "order"],
+      "required": ["style", "style_name", "in_text_format", "order"],
       "properties": {
+        "style": {
+          "type": "string",
+          "enum": ["gbt7714", "ieee", "aiaa", "elsevier-num", "harvard", "apa"]
+        },
         "style_name": { "type": "string", "minLength": 1 },
         "csl": { "type": "string", "minLength": 1 },
         "bst": { "type": "string", "minLength": 1 },
         "in_text_format": { "type": "string", "minLength": 1 },
         "order": { "type": "string", "enum": ["citation-order", "alphabetical"] },
-        "doi_required": { "type": "boolean" }
+        "doi_required": { "type": "boolean" },
+        "bilingual_references": { "type": "boolean" }
       }
     },
     "pitfalls": {

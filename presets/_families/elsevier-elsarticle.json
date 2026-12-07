@@ -52,6 +52,7 @@
     "color_policy": "Free online color; ensure clear contrast if printed in B&W."
   },
   "citation": {
+    "style": "elsevier-num",
     "style_name": "Elsevier Numeric",
     "csl": "elsevier-with-titles",
     "bst": "elsarticle-num",

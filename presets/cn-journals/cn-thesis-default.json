@@ -58,6 +58,9 @@
     "bilingual_caption": false,
     "color_policy": "兼顾黑白打印可读性，曲线使用不同线型与标记区分。"
   },
+  "citation": {
+    "bilingual_references": false
+  },
   "pitfalls": [
     "盲审版必须彻底删除封面作者/导师姓名、致谢、攻读学位期间发表论文作者姓名与 PDF 文档属性作者。",
     "公式、图、表均按章编号（如式 (3.1)、图 3.2、表 3.1），正文交叉引用切勿出现断号或错位。",

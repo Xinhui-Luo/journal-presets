@@ -7,7 +7,7 @@
 写论文、做三线表、画顶刊矢量图、调参考文献时，每次换一个期刊都要重新翻 Author Guidelines 查单双栏图宽、表题大小写、公式引用格式和初审雷区。`journal-presets` 把**控制（Control）、机器人（Robotics）、航空航天（Aerospace）**三大领域 **27 个核心中英文期刊/顶会/学位论文**的排版参数沉淀为统一的结构化 JSON，做到：
 
 - **人可直接查**：自动生成 [完整期刊参数对照表与避坑指南（docs/CATALOG.md）](./docs/CATALOG.md)；
-- **AI / Skill 可直接读**：作为科研 Skill 矩阵的统一底座，为公式排版（`eq2word`）、三线表（`tab2word`）、科研绘图（`pubfig`）、引用验真（`cite-guard`）提供 `--journal <id>` 参数支持；
+- **AI / Skill 可直接读**：作为科研 Skill 矩阵的统一底座，为公式排版（`eq2word`）、三线表（`tab2word`）、引用验真（`cite-guard`）与科研绘图 `pubfig`（规划中）提供 `--journal <id>` 参数支持；
 - **零第三方依赖**：纯 Python 3 标准库 + JSON，Windows / macOS / Linux 开箱即用；
 - **母版继承机制**：抽离 4 大出版家族母版（`ieee-tran` / `elsevier-elsarticle` / `aiaa-journal` / `cn-gbt7714`），子刊仅覆写差异项，极易扩展和维护。
 
@@ -41,9 +41,35 @@ python3 scripts/resolve_preset.py get ieee-tro --format markdown
 python3 scripts/resolve_preset.py get JGCD --format markdown
 python3 scripts/resolve_preset.py get 航空学报 --format markdown
 
-# 3. 仅提取单个模块参数（供下游脚本/Skill 直接消费）
+# 3. 仅提取单个模块参数（默认 JSON，也支持 --format markdown 速查）
 python3 scripts/resolve_preset.py get ieee-tac --section figure
+python3 scripts/resolve_preset.py get ieee-tro --section table --format markdown
 python3 scripts/resolve_preset.py get cn-thesis-default --section table
+```
+
+---
+
+## 作为 AI Agent Skill 安装与环境变量联动
+
+本仓库内置标准 `SKILL.md`，可直接安装到 Claude Code、Codex、Cursor、Antigravity 等支持 Skill 的 AI Agent：
+
+```bash
+# 示例：安装到 Claude Code / Codex / 通用 Agent 技能目录（任选其一）
+git clone https://github.com/Xinhui-Luo/journal-presets.git ~/.claude/skills/journal-presets
+# 或
+git clone https://github.com/Xinhui-Luo/journal-presets.git ~/.codex/skills/journal-presets
+```
+
+若与 `tab2word`、`cite-guard`、`eq2word` 等下游 Skill 搭配使用，下游脚本会自动按顺序查找 `JOURNAL_PRESETS_DIR` 环境变量、同级目录（`../journal-presets`）与 `~/journal-presets`。如需显式指定自定义路径：
+
+```bash
+# macOS / Linux (bash / zsh)
+export JOURNAL_PRESETS_DIR="/path/to/journal-presets"
+```
+
+```powershell
+# Windows (PowerShell)
+$env:JOURNAL_PRESETS_DIR = "C:\path\to\journal-presets"
 ```
 
 ---

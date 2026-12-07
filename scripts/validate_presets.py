@@ -8,7 +8,14 @@ import re
 import sys
 from typing import Any
 
-from resolve_preset import FAMILIES_DIR, REPO_ROOT, iter_preset_files, load_json, resolve_file
+from resolve_preset import (
+    FAMILIES_DIR,
+    REPO_ROOT,
+    _configure_utf8_stdio,
+    iter_preset_files,
+    load_json,
+    resolve_file,
+)
 
 SCHEMA_PATH = REPO_ROOT / "schema" / "journal.schema.json"
 
@@ -270,6 +277,7 @@ def validate_all() -> tuple[int, list[str]]:
 
 
 def main() -> int:
+    _configure_utf8_stdio()
     count, errors = validate_all()
     if errors:
         print(f"[FAIL] Validated {count} presets with {len(errors)} error(s):", file=sys.stderr)

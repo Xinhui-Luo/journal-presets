@@ -59,6 +59,7 @@
     "color_policy": "Free online color; high-res multimedia extensions strongly encouraged."
   },
   "citation": {
+    "style": "harvard",
     "style_name": "SAGE Harvard (Author-Year)",
     "csl": "sage-harvard",
     "bst": "SageH",

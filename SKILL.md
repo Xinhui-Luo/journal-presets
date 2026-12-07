@@ -11,7 +11,7 @@ description: >-
 
 # journal-presets：控制 · 机器人 · 航空航天 期刊排版规范库
 
-面向**控制（Control）、机器人（Robotics）、航空航天（Aerospace）**三大领域的机器可读期刊排版规范与投稿避坑底座，**零第三方依赖**（纯标准库 Python 3 + JSON），既可直接作为速查 Skill 使用，也供 `eq2word`、`tab2word`、`cite-guard`、`pubfig` 等科研 Skill 统一读取。
+面向**控制（Control）、机器人（Robotics）、航空航天（Aerospace）**三大领域的机器可读期刊排版规范与投稿避坑底座，**零第三方依赖**（纯标准库 Python 3 + JSON），既可直接作为速查 Skill 使用，也供 `eq2word`、`tab2word`、`cite-guard`、`pubfig`（规划中）等科研 Skill 统一读取。
 
 ## 快速查询指令
 
@@ -26,11 +26,24 @@ python3 "<SKILL_DIR>/scripts/resolve_preset.py" get ieee-tro --format markdown
 python3 "<SKILL_DIR>/scripts/resolve_preset.py" get JGCD --format markdown
 python3 "<SKILL_DIR>/scripts/resolve_preset.py" get 航空学报 --format markdown
 
-# 仅读取某个模块的机器可读参数（供下游工具调用）
+# 仅读取某个模块的机器可读参数（支持 json / markdown，供下游工具或人工速查）
 python3 "<SKILL_DIR>/scripts/resolve_preset.py" get ieee-tac --section table
+python3 "<SKILL_DIR>/scripts/resolve_preset.py" get ieee-tro --section table --format markdown
 python3 "<SKILL_DIR>/scripts/resolve_preset.py" get aiaa-jgcd --section figure
 python3 "<SKILL_DIR>/scripts/resolve_preset.py" get hkxb-cn --section citation
 ```
+
+## AI Agent Skill 安装与下游联动（`JOURNAL_PRESETS_DIR`）
+
+- **安装为 AI Agent Skill**：将本仓库克隆或软链接至你的 Agent 技能目录（如 `~/.claude/skills/journal-presets`、`~/.codex/skills/journal-presets` 或 `~/.gemini/config/skills/journal-presets`），Agent 会自动识别 `SKILL.md`。
+- **与 `tab2word` / `cite-guard` / `eq2word` 联动**：下游 Skill 默认自动探测同级目录 `../journal-presets`、`./journal-presets` 与 `~/journal-presets`；若本仓库位于自定义路径，可配置环境变量：
+  ```bash
+  export JOURNAL_PRESETS_DIR="/path/to/journal-presets"
+  ```
+  Windows PowerShell：
+  ```powershell
+  $env:JOURNAL_PRESETS_DIR = "C:\path\to\journal-presets"
+  ```
 
 ## 规范维护与校验
 

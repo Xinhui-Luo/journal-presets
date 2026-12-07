@@ -3,7 +3,12 @@
 
 from __future__ import annotations
 
+import contextlib
 import copy
+import io
+import json
+import re
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -13,12 +18,15 @@ sys.path.insert(0, str(SCRIPTS_DIR))
 
 from build_catalog import CATALOG_PATH, build_catalog
 from resolve_preset import (
+    _display_width,
     _strip_internal,
     deep_merge,
     find_preset,
     format_markdown,
+    format_section_markdown,
     load_all_presets,
     load_family,
+    main as resolve_main,
 )
 from validate_presets import validate_all, validate_family, validate_preset
 
@@ -169,6 +177,16 @@ class TestJournalPresets(unittest.TestCase):
         errs = validate_preset(bad_url, "bad_url.json")
         self.assertTrue(any("meta.template_links.author_guide" in e for e in errs), errs)
 
+        bad_cit_style = copy.deepcopy(valid_base)
+        bad_cit_style["citation"]["style"] = "chicago"
+        errs = validate_preset(bad_cit_style, "bad_cit_style.json")
+        self.assertTrue(any("citation.style" in e for e in errs), errs)
+
+        bad_bilingual = copy.deepcopy(valid_base)
+        bad_bilingual["citation"]["bilingual_references"] = "yes"
+        errs = validate_preset(bad_bilingual, "bad_bilingual.json")
+        self.assertTrue(any("citation.bilingual_references" in e for e in errs), errs)
+
         # 6. Family partial schema validation rejects bad types & unknown keys
         bad_family = {
             "_family_id": "bad-fam",
@@ -249,11 +267,136 @@ class TestJournalPresets(unittest.TestCase):
             "https://ras.papercept.net/conferences/support/word.php",
         )
 
-    def test_markdown_and_catalog_generation_and_freshness(self) -> None:
-        md = format_markdown(find_preset("hkxb-cn"))
-        self.assertIn("航空学报", md)
-        self.assertIn("GB/T 7714-2015", md)
+    def test_citation_style_enum_and_bilingual_references(self) -> None:
+        allowed_styles = {"gbt7714", "ieee", "aiaa", "elsevier-num", "harvard", "apa"}
+        presets = load_all_presets()
+        self.assertEqual(len(presets), 27)
+        for p in presets:
+            style = p["citation"].get("style")
+            self.assertIn(
+                style,
+                allowed_styles,
+                f"Preset '{p['id']}' has invalid or missing citation.style: {style!r}",
+            )
 
+        expected_styles = {
+            "ieee-tro": "ieee",
+            "ieee-tac": "ieee",
+            "ieee-taes": "ieee",
+            "aiaa-jgcd": "aiaa",
+            "aiaa-journal": "aiaa",
+            "ast": "elsevier-num",
+            "cja": "elsevier-num",
+            "ras": "elsevier-num",
+            "scl": "elsevier-num",
+            "acta-astronautica": "elsevier-num",
+            "automatica": "harvard",
+            "cep": "harvard",
+            "ijrr": "harvard",
+            "jfr": "apa",
+            "hkxb-cn": "gbt7714",
+            "aas-cn": "gbt7714",
+            "cn-thesis-default": "gbt7714",
+        }
+        for pid, expected in expected_styles.items():
+            self.assertEqual(find_preset(pid)["citation"]["style"], expected, pid)
+
+        for cn_journal in ("aas-cn", "cd-cn", "cta-cn", "hkxb-cn", "jsee-cn", "robot-cn", "yhxb-cn"):
+            self.assertIs(find_preset(cn_journal)["citation"].get("bilingual_references"), True, cn_journal)
+        self.assertIs(find_preset("cn-thesis-default")["citation"].get("bilingual_references"), False)
+
+    def test_load_family_rejects_path_traversal(self) -> None:
+        for bad_id in ("../etc", "..\\etc", "foo/bar", "foo\\bar", "..", ""):
+            with self.subTest(family_id=bad_id):
+                with self.assertRaises(ValueError):
+                    load_family(bad_id)
+
+    def test_markdown_and_section_markdown_rendering(self) -> None:
+        jgcd_md = format_markdown(find_preset("aiaa-jgcd"))
+        self.assertIn("0731-5090", jgcd_md)
+        self.assertIn("[LaTeX](https://www.aiaa.org/publications/publish-with-aiaa/Author-Kit)", jgcd_md)
+        self.assertIn("[Overleaf](https://www.overleaf.com/", jgcd_md)
+        self.assertIn("[Author Guide](https://www.aiaa.org/publications/journals/Journal-Author)", jgcd_md)
+        self.assertIn("Include Nomenclature section", jgcd_md)
+        self.assertIn("Times New Roman (9 pt)", jgcd_md)
+        self.assertIn("avoid vertical lines", jgcd_md)
+        self.assertIn("图题位置: `bottom`", jgcd_md)
+        self.assertIn("Color is free online", jgcd_md)
+        self.assertIn("风格标识: `aiaa`", jgcd_md)
+        self.assertIn("pubfig（规划中）", jgcd_md)
+
+        hkxb_md = format_markdown(find_preset("hkxb-cn"))
+        self.assertIn("航空学报", hkxb_md)
+        self.assertIn("1000-6893", hkxb_md)
+        self.assertIn("[Word](https://hkxb.buaa.edu.cn/)", hkxb_md)
+        self.assertIn("Times New Roman + 宋体 (9 pt)", hkxb_md)
+        self.assertIn("GB/T 7714-2015", hkxb_md)
+        self.assertIn("风格标识: `gbt7714`", hkxb_md)
+        self.assertIn("双语参考文献: 是", hkxb_md)
+
+        thesis_md = format_markdown(find_preset("cn-thesis-default"))
+        self.assertIn("双语参考文献: 否", thesis_md)
+        self.assertNotIn("**ISSN**", thesis_md)
+        self.assertNotIn("**模板链接**", thesis_md)
+
+        # CLI --section table --format markdown outputs formatted markdown, not JSON
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = resolve_main(["get", "ieee-tro", "--section", "table", "--format", "markdown"])
+        self.assertEqual(rc, 0)
+        sec_md = buf.getvalue()
+        self.assertTrue(sec_md.startswith("# IEEE T-RO"))
+        self.assertIn("## 表格规范（tab2word）", sec_md)
+        self.assertIn("Times New Roman (8 pt)", sec_md)
+        self.assertIn("TABLE I", sec_md)
+
+        # Default --section table still outputs valid JSON
+        buf_json = io.StringIO()
+        with contextlib.redirect_stdout(buf_json):
+            rc_json = resolve_main(["get", "ieee-tro", "--section", "table"])
+        self.assertEqual(rc_json, 0)
+        parsed = json.loads(buf_json.getvalue())
+        self.assertEqual(parsed["style"], "ieee-three-line")
+
+        # All sections supported by format_section_markdown
+        tro = find_preset("ieee-tro")
+        for sec in ("meta", "layout", "equation", "table", "figure", "citation", "pitfalls"):
+            rendered = format_section_markdown(tro, sec)
+            self.assertIn("## ", rendered)
+        with self.assertRaises(ValueError):
+            format_section_markdown(tro, "nonexistent")
+
+    def test_list_cli_runs_cleanly_and_aligns_cjk(self) -> None:
+        proc = subprocess.run(
+            [sys.executable, str(SCRIPTS_DIR / "resolve_preset.py"), "list"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        lines = [line for line in proc.stdout.splitlines() if line.strip()]
+        self.assertEqual(len(lines), 29)  # header + rule + 27 presets
+
+        header = lines[0]
+        dom_col = _display_width(header[: header.index("Domain")])
+        lang_col = _display_width(header[: header.index("Lang")])
+        pub_col = _display_width(header[: header.index("Publisher")])
+
+        # Verify every row aligns Domain, Lang, and Publisher to exact display-width columns
+        for row in lines[2:]:
+            pid = row.split()[0]
+            preset = find_preset(pid)
+            dom = ",".join(preset["domain"])
+            lang = preset["language"]
+            dom_idx = row.index(dom)
+            self.assertEqual(_display_width(row[:dom_idx]), dom_col, f"Domain misaligned on {pid}: {row!r}")
+            lang_idx = row.index(f" {lang} ", dom_idx + len(dom) - 1) + 1
+            self.assertEqual(_display_width(row[:lang_idx]), lang_col, f"Lang misaligned on {pid}: {row!r}")
+            pub_idx = row.index(preset["publisher"], lang_idx + len(lang))
+            self.assertEqual(_display_width(row[:pub_idx]), pub_col, f"Publisher misaligned on {pid}: {row!r}")
+
+    def test_catalog_generation_ordering_general_domain_and_freshness(self) -> None:
         catalog = build_catalog()
         self.assertIn("ieee-tac", catalog)
         self.assertIn("aiaa-jgcd", catalog)
@@ -264,6 +407,32 @@ class TestJournalPresets(unittest.TestCase):
             catalog,
             "docs/CATALOG.md is out of date; run scripts/build_catalog.py",
         )
+
+        # Verify each domain table is sorted alphabetically by id
+        sections = catalog.split("\n## ")
+        for sec in sections[1:5]:
+            row_ids = re.findall(r"^\| `([a-z0-9-]+)` \|", sec, flags=re.MULTILINE)
+            self.assertEqual(row_ids, sorted(row_ids), f"Unsorted table section:\n{sec[:120]}")
+
+        # Verify Section 5 pitfalls follows Sections 1-4 group order (control -> robotics -> aerospace -> cn)
+        pitfalls_section = sections[-1]
+        pitfall_ids = re.findall(r"^### `([a-z0-9-]+)` —", pitfalls_section, flags=re.MULTILINE)
+        self.assertEqual(len(pitfall_ids), 27)
+        self.assertLess(pitfall_ids.index("automatica"), pitfall_ids.index("ieee-icra-iros"))
+        self.assertLess(pitfall_ids.index("ieee-icra-iros"), pitfall_ids.index("acta-astronautica"))
+        self.assertLess(pitfall_ids.index("acta-astronautica"), pitfall_ids.index("aas-cn"))
+
+        # Verify an English general-domain preset is included rather than silently dropped
+        general_en = copy.deepcopy(find_preset("ieee-tro"))
+        general_en["id"] = "general-en-demo"
+        general_en["short_name"] = "GenEN"
+        general_en["name"] = "General Engineering Demo"
+        general_en["domain"] = ["general"]
+        general_en["language"] = "en"
+        custom_catalog = build_catalog(presets=[*load_all_presets(), general_en])
+        self.assertIn("通用英文规范（General English）", custom_catalog)
+        self.assertIn("| `general-en-demo` |", custom_catalog)
+        self.assertIn("### `general-en-demo` — GenEN", custom_catalog)
 
 
 if __name__ == "__main__":

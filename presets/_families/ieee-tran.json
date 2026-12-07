@@ -53,6 +53,7 @@
     "color_policy": "Ensure readability in grayscale print; prefer distinct line styles and markers."
   },
   "citation": {
+    "style": "ieee",
     "style_name": "IEEE",
     "csl": "ieee",
     "bst": "IEEEtran",

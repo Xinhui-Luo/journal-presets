@@ -22,6 +22,7 @@
     "double_column_width_mm": 175.0
   },
   "citation": {
+    "style": "harvard",
     "style_name": "Harvard (Author-Year)",
     "csl": "elsevier-harvard",
     "bst": "agsm",

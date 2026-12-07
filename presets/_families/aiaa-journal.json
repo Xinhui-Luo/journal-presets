@@ -53,6 +53,7 @@
     "color_policy": "Color is free online; verify grayscale legibility."
   },
   "citation": {
+    "style": "aiaa",
     "style_name": "AIAA",
     "csl": "american-institute-of-aeronautics-and-astronautics",
     "bst": "new-aiaa",

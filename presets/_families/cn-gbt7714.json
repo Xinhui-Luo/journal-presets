@@ -52,12 +52,14 @@
     "color_policy": "坐标轴须标注「物理量名称或符号/单位」，如 t/s、v/(m·s⁻¹)。"
   },
   "citation": {
+    "style": "gbt7714",
     "style_name": "GB/T 7714-2015 (顺序编码制)",
     "csl": "china-national-standard-gb-t-7714-2015-numeric",
     "bst": "gbt7714-numerical",
     "in_text_format": "[1]（上标）",
     "order": "citation-order",
-    "doi_required": false
+    "doi_required": false,
+    "bilingual_references": true
   },
   "pitfalls": [
     "图内坐标轴须采用国标「物理量名称或符号/单位」格式（如 t/s、v/(m·s⁻¹)），切勿写成 t (s)。",

@@ -8,17 +8,36 @@ on:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            python-version: "3.9"
+          - os: ubuntu-latest
+            python-version: "3.12"
+          - os: windows-latest
+            python-version: "3.12"
+          - os: macos-latest
+            python-version: "3.12"
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: ${{ matrix.python-version }}
       - name: Validate all journal presets
-        run: python3 scripts/validate_presets.py
+        run: python scripts/validate_presets.py
       - name: Run unit tests
-        run: python3 -m unittest discover -s tests -v
-      - name: Verify docs/CATALOG.md is up to date
+        run: python -m unittest discover -s tests -v
+      - name: Smoke-test resolver CLI (list & markdown)
+        shell: bash
         run: |
-          python3 scripts/build_catalog.py
+          python scripts/resolve_preset.py list
+          python scripts/resolve_preset.py get hkxb-cn --format markdown
+          python scripts/resolve_preset.py get ieee-tro --section table --format markdown
+      - name: Verify docs/CATALOG.md is up to date
+        shell: bash
+        run: |
+          python scripts/build_catalog.py
           git diff --exit-code docs/CATALOG.md

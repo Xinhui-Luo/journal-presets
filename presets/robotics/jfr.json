@@ -57,6 +57,7 @@
     "notes": "Use EPS or PDF for vector graphics; use high-resolution TIFF (>=300 DPI) for raster/field photographs."
   },
   "citation": {
+    "style": "apa",
     "style_name": "APA (Author-Year)",
     "csl": "apa",
     "bst": "apalike",

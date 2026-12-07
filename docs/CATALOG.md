@@ -8,12 +8,12 @@
 | :--- | :--- | :--- | :---: | :---: | :--- | :---: |
 | `aiaa-jgcd` | **AIAA JGCD**<br>制导、控制与动力学期刊（AIAA 航宇控制顶刊） | AIAA<br>`new-aiaa` | 84.0 / 175.0 | 10pt / 9pt | AIAA | [官网](https://arc.aiaa.org/journal/jgcd) |
 | `ast` | **AST**<br>航空航天科学与技术 | Elsevier<br>`elsarticle` | 90.0 / 190.0 | 10pt / 9pt | Elsevier Numeric | [官网](https://www.sciencedirect.com/journal/aerospace-science-and-technology) |
-| `cja` | **CJA**<br>中国航空学报（英文版） | Elsevier<br>`elsarticle` | 90.0 / 190.0 | 10pt / 9pt | Elsevier Numeric | [官网](https://www.sciencedirect.com/journal/chinese-journal-of-aeronautics) |
-| `ieee-taes` | **IEEE TAES**<br>IEEE 航空航天与电子系统汇刊 | IEEE<br>`IEEEtaes (journal / twocolumn)` | 88.9 / 181.8 | 10pt / 8pt | IEEE | [官网](https://ieee-aess.org/publications/transactions-taes) |
 | `automatica` | **Automatica**<br>Automatica（IFAC 旗舰期刊） | Elsevier<br>`autart` | 84.0 / 175.0 | 10pt / 9pt | Harvard (Author-Year) | [官网](https://www.sciencedirect.com/journal/automatica) |
 | `cep` | **CEP**<br>控制工程实践 | Elsevier<br>`elsarticle` | 90.0 / 190.0 | 10pt / 9pt | Elsevier Harvard (Author-Date) | [官网](https://www.sciencedirect.com/journal/control-engineering-practice) |
+| `cja` | **CJA**<br>中国航空学报（英文版） | Elsevier<br>`elsarticle` | 90.0 / 190.0 | 10pt / 9pt | Elsevier Numeric | [官网](https://www.sciencedirect.com/journal/chinese-journal-of-aeronautics) |
 | `ieee-cdc-acc` | **CDC / ACC**<br>IEEE 决策与控制会议 / 美国控制会议 | IEEE<br>`ieeeconf` | 86.0 / 177.8 | 10pt / 8pt | IEEE | [官网](https://ieeecss.org/conferences) |
 | `ieee-tac` | **IEEE TAC**<br>IEEE 自动控制汇刊 | IEEE<br>`IEEEtran (journal / twocolumn)` | 88.9 / 181.8 | 10pt / 8pt | IEEE | [官网](https://ieeecss.org/publication/transactions-automatic-control) |
+| `ieee-taes` | **IEEE TAES**<br>IEEE 航空航天与电子系统汇刊 | IEEE<br>`IEEEtaes (journal / twocolumn)` | 88.9 / 181.8 | 10pt / 8pt | IEEE | [官网](https://ieee-aess.org/publications/transactions-taes) |
 | `ieee-tcst` | **IEEE TCST**<br>IEEE 控制系统技术汇刊 | IEEE<br>`IEEEtran (journal / twocolumn)` | 88.9 / 181.8 | 10pt / 8pt | IEEE | [官网](https://ieeecss.org/publication/transactions-control-systems-technology) |
 | `ieee-tmech` | **IEEE/ASME TMECH**<br>IEEE/ASME 机电一体化汇刊 | IEEE<br>`IEEEtran (journal / twocolumn)` | 88.9 / 181.8 | 10pt / 8pt | IEEE | [官网](https://www.ieee-asme-mechatronics.info/) |
 | `scl` | **SCL**<br>系统与控制快报 | Elsevier<br>`elsarticle` | 90.0 / 190.0 | 10pt / 9pt | Elsevier Numeric | [官网](https://www.sciencedirect.com/journal/systems-and-control-letters) |
@@ -22,10 +22,10 @@
 
 | ID | 简称 / 名称 | 出版商 / 模板类 | 栏宽 (单/双 mm) | 公式 / 表格字号 | 引用标准 | 官网 |
 | :--- | :--- | :--- | :---: | :---: | :--- | :---: |
-| `ieee-tcst` | **IEEE TCST**<br>IEEE 控制系统技术汇刊 | IEEE<br>`IEEEtran (journal / twocolumn)` | 88.9 / 181.8 | 10pt / 8pt | IEEE | [官网](https://ieeecss.org/publication/transactions-control-systems-technology) |
-| `ieee-tmech` | **IEEE/ASME TMECH**<br>IEEE/ASME 机电一体化汇刊 | IEEE<br>`IEEEtran (journal / twocolumn)` | 88.9 / 181.8 | 10pt / 8pt | IEEE | [官网](https://www.ieee-asme-mechatronics.info/) |
 | `ieee-icra-iros` | **ICRA / IROS**<br>IEEE 国际机器人与自动化会议 / 智能机器人与系统会议 | IEEE<br>`ieeeconf` | 86.0 / 177.8 | 10pt / 8pt | IEEE | [官网](https://www.ieee-ras.org/conferences-workshops) |
 | `ieee-ral` | **IEEE RA-L**<br>IEEE 机器人与自动化快报 | IEEE<br>`IEEEtran (letterpaper, 10pt, journal, twoside) or ieeeconf for ICRA/IROS option` | 88.9 / 181.8 | 10pt / 8pt | IEEE | [官网](https://www.ieee-ras.org/publications/ra-l) |
+| `ieee-tcst` | **IEEE TCST**<br>IEEE 控制系统技术汇刊 | IEEE<br>`IEEEtran (journal / twocolumn)` | 88.9 / 181.8 | 10pt / 8pt | IEEE | [官网](https://ieeecss.org/publication/transactions-control-systems-technology) |
+| `ieee-tmech` | **IEEE/ASME TMECH**<br>IEEE/ASME 机电一体化汇刊 | IEEE<br>`IEEEtran (journal / twocolumn)` | 88.9 / 181.8 | 10pt / 8pt | IEEE | [官网](https://www.ieee-asme-mechatronics.info/) |
 | `ieee-tro` | **IEEE T-RO**<br>IEEE 机器人汇刊 | IEEE<br>`IEEEtran (journal / twocolumn)` | 88.9 / 181.8 | 10pt / 8pt | IEEE | [官网](https://www.ieee-ras.org/publications/t-ro) |
 | `ijrr` | **IJRR**<br>国际机器人研究期刊 | SAGE<br>`sagej` | 84.0 / 175.0 | 9.5pt / 8.5pt | SAGE Harvard (Author-Year) | [官网](https://journals.sagepub.com/home/ijr) |
 | `jfr` | **JFR**<br>野外机器人期刊 | Wiley<br>`WileyNJD-v2 / APA Word` | 85.0 / 176.0 | 10pt / 9pt | APA (Author-Year) | [官网](https://onlinelibrary.wiley.com/journal/15564967) |
@@ -58,6 +58,97 @@
 | `yhxb-cn` | **宇航学报**<br>宇航学报 | 中国宇航学会<br>`宇航学报官方 Word 模板` | 80.0 / 170.0 | 10.5pt / 9pt | GB/T 7714-2015 (顺序编码制) | [官网](https://www.yhxb.org.cn/) |
 
 ## 五、各期刊高频格式避坑速查（Pitfalls）
+
+### `automatica` — Automatica (Automatica)
+- Automatica 使用专用的 autart.cls（而非通用 elsarticle.cls），且初稿通常直接按双栏提交以便核对页数。
+- 参考文献为 Author-Year（Harvard 风格，使用 agsm.bst），而非数字编号，切勿套用 elsarticle-num。
+- 投稿系统为 Elsevier Editorial Manager（经由 autsubmit.com 入口提交），区别于使用 PaperCept 的 IFAC 会议，也并非 IEEE CSS PaperPlaza。
+- Elsevier 大多数期刊要求单独提交 3–5 条 Highlights（每条 ≤ 85 字符含空格）。
+- 插图按目标期刊单/双栏物理宽度制作矢量图（PDF/EPS），线条图分辨率 ≥ 1000 DPI，避免直接截图。
+- 需提供 CRediT author statement 与 Declaration of Competing Interest。
+
+### `cep` — CEP (Control Engineering Practice)
+- CEP 强调工业/工程实际应用背景，纯数学证明缺乏实验台或工业工况验证的稿件拒稿率很高。
+- 参考文献采用 Elsevier Harvard Author-Date 风格（elsarticle-harv），切勿误用数字编号样式。
+- Elsevier 大多数期刊要求单独提交 3–5 条 Highlights（每条 ≤ 85 字符含空格）。
+- 插图按目标期刊单/双栏物理宽度制作矢量图（PDF/EPS），线条图分辨率 ≥ 1000 DPI，避免直接截图。
+- 需提供 CRediT author statement 与 Declaration of Competing Interest。
+
+### `ieee-cdc-acc` — CDC / ACC (IEEE CDC / ACC (Control Systems Society Conferences))
+- 必须使用 IEEE CSS 专用的 ieeeconf.cls（而非 IEEEtran.cls），且 PaperPlaza 对页边距与 Letter 纸型做机器自动硬检查。
+- 终稿严禁带页码（需加 \pagestyle{empty} 和 \thispagestyle{empty}），否则无法通过 PDF 校验。
+- IEEE 正文引用公式直接写 (1) 而非 Eq. (1)，仅在句首写 Equation (1)。
+- IEEE 表格标题必须在表上方且使用罗马数字（TABLE I），切勿写成 Table 1。
+- 插图必须嵌入全部字体（PDF Type 1/TrueType），避免 IEEE PDF eXpress 或投稿系统 PDF 校验报错。
+
+### `ieee-tac` — IEEE TAC (IEEE Transactions on Automatic Control)
+- Full paper 超过 12 页、Technical Note 超过 6 页开始收超页费，硬上限分别为 16 页和 8 页。
+- 理论推导需严格区分 Assumption / Lemma / Theorem / Proof 环境，且所有定理前提必须在主文明确列出。
+- IEEE CSS 旗下期刊使用 PaperPlaza 投稿，初稿须为双栏 PDF（final style），避免使用自定义宏破坏页数测算。
+- IEEE 正文引用公式直接写 (1) 而非 Eq. (1)，仅在句首写 Equation (1)。
+- IEEE 表格标题必须在表上方且使用罗马数字（TABLE I），切勿写成 Table 1。
+- 插图必须嵌入全部字体（PDF Type 1/TrueType），避免 IEEE PDF eXpress 或投稿系统 PDF 校验报错。
+
+### `ieee-tcst` — IEEE TCST (IEEE Transactions on Control Systems Technology)
+- TCST 极度看重工程可实现性与硬件/高保真实验验证，纯理想仿真文章容易被 Desk Reject。
+- 须在引言或实验节清晰给出真实物理参数、采样周期、传感器噪声与计算实时性数据。
+- 遵循 IEEE CSS 双栏排版规范，图表单位与物理量纲必须完整无缺。
+- IEEE 正文引用公式直接写 (1) 而非 Eq. (1)，仅在句首写 Equation (1)。
+- IEEE 表格标题必须在表上方且使用罗马数字（TABLE I），切勿写成 Table 1。
+- 插图必须嵌入全部字体（PDF Type 1/TrueType），避免 IEEE PDF eXpress 或投稿系统 PDF 校验报错。
+
+### `ieee-tmech` — IEEE/ASME TMECH (IEEE/ASME Transactions on Mechatronics)
+- TMECH 要求机电系统集成与实物实验验证，且必须在引言明确点出“机械 + 电子 + 控制/智能”的机电耦合贡献。
+- 常规论文包含 8 页，超过 8 页收取超页费、终稿硬上限 12 页（初稿超过 11 页可能不经审稿直接退回）；Short paper 包含 4 页（付费上限 6 页）；建议附带高质量实物演示视频作为补充材料。
+- IEEE 正文引用公式直接写 (1) 而非 Eq. (1)，仅在句首写 Equation (1)。
+- IEEE 表格标题必须在表上方且使用罗马数字（TABLE I），切勿写成 Table 1。
+- 插图必须嵌入全部字体（PDF Type 1/TrueType），避免 IEEE PDF eXpress 或投稿系统 PDF 校验报错。
+
+### `scl` — SCL (Systems & Control Letters)
+- SCL 定位为短小精悍的高水平控制理论快报，篇幅过长会被要求删减或转投长文期刊。
+- 参考文献按引用顺序编号（elsarticle-num），注重严谨简洁的定理与证明表述。
+- Elsevier 大多数期刊要求单独提交 3–5 条 Highlights（每条 ≤ 85 字符含空格）。
+- 插图按目标期刊单/双栏物理宽度制作矢量图（PDF/EPS），线条图分辨率 ≥ 1000 DPI，避免直接截图。
+- 需提供 CRediT author statement 与 Declaration of Competing Interest。
+
+### `ieee-icra-iros` — ICRA / IROS (IEEE ICRA / IEEE/RSJ IROS (Robotics Flagship Conferences))
+- 必须使用 RAS PaperCept 官方 ieeeconf.cls，首页上边距与后续页边距有机器硬检测，严禁手动 \vspace 破坏版心。
+- 终稿必须去掉页码（\pagestyle{empty}），并通过 IEEE PDF eXpress 或 PaperCept 内置字体嵌入校验。
+- 强推荐附带 1–3 分钟 MP4 演示视频（通常 ≤ 10 MB），审稿人非常看重视频证据。
+- IEEE 正文引用公式直接写 (1) 而非 Eq. (1)，仅在句首写 Equation (1)。
+- IEEE 表格标题必须在表上方且使用罗马数字（TABLE I），切勿写成 Table 1。
+- 插图必须嵌入全部字体（PDF Type 1/TrueType），避免 IEEE PDF eXpress 或投稿系统 PDF 校验报错。
+
+### `ieee-ral` — IEEE RA-L (IEEE Robotics and Automation Letters)
+- RA-L 严格执行 6+2 页限制（含参考文献，硬上限 8 页），超过 8 页直接 Desk Reject。
+- 选择 RA-L + ICRA/IROS 联投时，初稿须按指定会议截止日期与对应模板要求提交。
+- 关键词（至少前 2 个）必须从 IEEE RAS 官方关键词列表中选取（用于匹配编辑与审稿人）。
+- IEEE 正文引用公式直接写 (1) 而非 Eq. (1)，仅在句首写 Equation (1)。
+- IEEE 表格标题必须在表上方且使用罗马数字（TABLE I），切勿写成 Table 1。
+- 插图必须嵌入全部字体（PDF Type 1/TrueType），避免 IEEE PDF eXpress 或投稿系统 PDF 校验报错。
+
+### `ieee-tro` — IEEE T-RO (IEEE Transactions on Robotics)
+- T-RO 常规论文初稿上限 18 页、终稿上限 20 页，超过 12 页即收取强制超页费；Short Paper 栏目已于 2020 年 5 月停止接收。
+- T-RO 极度重视真实机器人硬件实验与可复现性，建议同时上传 MP4 演示视频（≤ 10 MB，H.264 编码）与开源代码链接。
+- 如果由 ICRA/IROS 会议论文扩展而来，必须提供至少 30% 以上实质性新增内容，并随附详细的 Conference-to-Journal 差异说明信。
+- 所有对比表格中的最佳指标与方差（mean ± std）需交代清楚实验次数与硬件算力平台。
+- IEEE 正文引用公式直接写 (1) 而非 Eq. (1)，仅在句首写 Equation (1)。
+- IEEE 表格标题必须在表上方且使用罗马数字（TABLE I），切勿写成 Table 1。
+- 插图必须嵌入全部字体（PDF Type 1/TrueType），避免 IEEE PDF eXpress 或投稿系统 PDF 校验报错。
+
+### `ijrr` — IJRR (The International Journal of Robotics Research)
+- IJRR 使用 SAGE 官方模板 sagej.cls，参考文献为 SAGE Harvard（Author-Year），不是 IEEE 数字编号。
+- 插图标题写完整单词 Figure 1.（非 Fig. 1.），多媒体扩展文件（Extension 1, 2...）需在正文和附录索引中逐一对应。
+
+### `jfr` — JFR (Journal of Field Robotics)
+- JFR 明确要求真实非结构化野外/复杂环境（Field）实机测试，纯实验室室内或纯仿真极易被拒。
+- Wiley JFR 采用 APA Author-Year 引用，并鼓励附上真实野外测试的故障分析与 Lessons Learned。
+
+### `ras` — RAS (Robotics and Autonomous Systems)
+- 涉及自主移动机器人或无人机实验时，需说明对比基线的公平复现参数与计算耗时。
+- Elsevier 大多数期刊要求单独提交 3–5 条 Highlights（每条 ≤ 85 字符含空格）。
+- 插图按目标期刊单/双栏物理宽度制作矢量图（PDF/EPS），线条图分辨率 ≥ 1000 DPI，避免直接截图。
+- 需提供 CRediT author statement 与 Declaration of Competing Interest。
 
 ### `acta-astronautica` — Acta Astronaut. (Acta Astronautica)
 - Acta Astronautica 面向空间任务、轨道力学、航天器控制与深空探测，需明确交代具体航天任务背景与约束。
@@ -156,94 +247,3 @@
 - 图内坐标轴须采用国标「物理量名称或符号/单位」格式（如 t/s、v/(m·s⁻¹)），切勿写成 t (s)。
 - 参考文献严格执行 GB/T 7714-2015（含文献类型标识 [J]/[C]/[D] 与全半角标点统一）。
 - 数学符号严格区分正斜体：变量斜体、矢量/矩阵粗斜体、微分算子 d、自然常数 e 及单位正体。
-
-### `automatica` — Automatica (Automatica)
-- Automatica 使用专用的 autart.cls（而非通用 elsarticle.cls），且初稿通常直接按双栏提交以便核对页数。
-- 参考文献为 Author-Year（Harvard 风格，使用 agsm.bst），而非数字编号，切勿套用 elsarticle-num。
-- 投稿系统为 Elsevier Editorial Manager（经由 autsubmit.com 入口提交），区别于使用 PaperCept 的 IFAC 会议，也并非 IEEE CSS PaperPlaza。
-- Elsevier 大多数期刊要求单独提交 3–5 条 Highlights（每条 ≤ 85 字符含空格）。
-- 插图按目标期刊单/双栏物理宽度制作矢量图（PDF/EPS），线条图分辨率 ≥ 1000 DPI，避免直接截图。
-- 需提供 CRediT author statement 与 Declaration of Competing Interest。
-
-### `cep` — CEP (Control Engineering Practice)
-- CEP 强调工业/工程实际应用背景，纯数学证明缺乏实验台或工业工况验证的稿件拒稿率很高。
-- 参考文献采用 Elsevier Harvard Author-Date 风格（elsarticle-harv），切勿误用数字编号样式。
-- Elsevier 大多数期刊要求单独提交 3–5 条 Highlights（每条 ≤ 85 字符含空格）。
-- 插图按目标期刊单/双栏物理宽度制作矢量图（PDF/EPS），线条图分辨率 ≥ 1000 DPI，避免直接截图。
-- 需提供 CRediT author statement 与 Declaration of Competing Interest。
-
-### `ieee-cdc-acc` — CDC / ACC (IEEE CDC / ACC (Control Systems Society Conferences))
-- 必须使用 IEEE CSS 专用的 ieeeconf.cls（而非 IEEEtran.cls），且 PaperPlaza 对页边距与 Letter 纸型做机器自动硬检查。
-- 终稿严禁带页码（需加 \pagestyle{empty} 和 \thispagestyle{empty}），否则无法通过 PDF 校验。
-- IEEE 正文引用公式直接写 (1) 而非 Eq. (1)，仅在句首写 Equation (1)。
-- IEEE 表格标题必须在表上方且使用罗马数字（TABLE I），切勿写成 Table 1。
-- 插图必须嵌入全部字体（PDF Type 1/TrueType），避免 IEEE PDF eXpress 或投稿系统 PDF 校验报错。
-
-### `ieee-tac` — IEEE TAC (IEEE Transactions on Automatic Control)
-- Full paper 超过 12 页、Technical Note 超过 6 页开始收超页费，硬上限分别为 16 页和 8 页。
-- 理论推导需严格区分 Assumption / Lemma / Theorem / Proof 环境，且所有定理前提必须在主文明确列出。
-- IEEE CSS 旗下期刊使用 PaperPlaza 投稿，初稿须为双栏 PDF（final style），避免使用自定义宏破坏页数测算。
-- IEEE 正文引用公式直接写 (1) 而非 Eq. (1)，仅在句首写 Equation (1)。
-- IEEE 表格标题必须在表上方且使用罗马数字（TABLE I），切勿写成 Table 1。
-- 插图必须嵌入全部字体（PDF Type 1/TrueType），避免 IEEE PDF eXpress 或投稿系统 PDF 校验报错。
-
-### `ieee-tcst` — IEEE TCST (IEEE Transactions on Control Systems Technology)
-- TCST 极度看重工程可实现性与硬件/高保真实验验证，纯理想仿真文章容易被 Desk Reject。
-- 须在引言或实验节清晰给出真实物理参数、采样周期、传感器噪声与计算实时性数据。
-- 遵循 IEEE CSS 双栏排版规范，图表单位与物理量纲必须完整无缺。
-- IEEE 正文引用公式直接写 (1) 而非 Eq. (1)，仅在句首写 Equation (1)。
-- IEEE 表格标题必须在表上方且使用罗马数字（TABLE I），切勿写成 Table 1。
-- 插图必须嵌入全部字体（PDF Type 1/TrueType），避免 IEEE PDF eXpress 或投稿系统 PDF 校验报错。
-
-### `ieee-tmech` — IEEE/ASME TMECH (IEEE/ASME Transactions on Mechatronics)
-- TMECH 要求机电系统集成与实物实验验证，且必须在引言明确点出“机械 + 电子 + 控制/智能”的机电耦合贡献。
-- 常规论文包含 8 页，超过 8 页收取超页费、终稿硬上限 12 页（初稿超过 11 页可能不经审稿直接退回）；Short paper 包含 4 页（付费上限 6 页）；建议附带高质量实物演示视频作为补充材料。
-- IEEE 正文引用公式直接写 (1) 而非 Eq. (1)，仅在句首写 Equation (1)。
-- IEEE 表格标题必须在表上方且使用罗马数字（TABLE I），切勿写成 Table 1。
-- 插图必须嵌入全部字体（PDF Type 1/TrueType），避免 IEEE PDF eXpress 或投稿系统 PDF 校验报错。
-
-### `scl` — SCL (Systems & Control Letters)
-- SCL 定位为短小精悍的高水平控制理论快报，篇幅过长会被要求删减或转投长文期刊。
-- 参考文献按引用顺序编号（elsarticle-num），注重严谨简洁的定理与证明表述。
-- Elsevier 大多数期刊要求单独提交 3–5 条 Highlights（每条 ≤ 85 字符含空格）。
-- 插图按目标期刊单/双栏物理宽度制作矢量图（PDF/EPS），线条图分辨率 ≥ 1000 DPI，避免直接截图。
-- 需提供 CRediT author statement 与 Declaration of Competing Interest。
-
-### `ieee-icra-iros` — ICRA / IROS (IEEE ICRA / IEEE/RSJ IROS (Robotics Flagship Conferences))
-- 必须使用 RAS PaperCept 官方 ieeeconf.cls，首页上边距与后续页边距有机器硬检测，严禁手动 \vspace 破坏版心。
-- 终稿必须去掉页码（\pagestyle{empty}），并通过 IEEE PDF eXpress 或 PaperCept 内置字体嵌入校验。
-- 强推荐附带 1–3 分钟 MP4 演示视频（通常 ≤ 10 MB），审稿人非常看重视频证据。
-- IEEE 正文引用公式直接写 (1) 而非 Eq. (1)，仅在句首写 Equation (1)。
-- IEEE 表格标题必须在表上方且使用罗马数字（TABLE I），切勿写成 Table 1。
-- 插图必须嵌入全部字体（PDF Type 1/TrueType），避免 IEEE PDF eXpress 或投稿系统 PDF 校验报错。
-
-### `ieee-ral` — IEEE RA-L (IEEE Robotics and Automation Letters)
-- RA-L 严格执行 6+2 页限制（含参考文献，硬上限 8 页），超过 8 页直接 Desk Reject。
-- 选择 RA-L + ICRA/IROS 联投时，初稿须按指定会议截止日期与对应模板要求提交。
-- 关键词（至少前 2 个）必须从 IEEE RAS 官方关键词列表中选取（用于匹配编辑与审稿人）。
-- IEEE 正文引用公式直接写 (1) 而非 Eq. (1)，仅在句首写 Equation (1)。
-- IEEE 表格标题必须在表上方且使用罗马数字（TABLE I），切勿写成 Table 1。
-- 插图必须嵌入全部字体（PDF Type 1/TrueType），避免 IEEE PDF eXpress 或投稿系统 PDF 校验报错。
-
-### `ieee-tro` — IEEE T-RO (IEEE Transactions on Robotics)
-- T-RO 常规论文初稿上限 18 页、终稿上限 20 页，超过 12 页即收取强制超页费；Short Paper 栏目已于 2020 年 5 月停止接收。
-- T-RO 极度重视真实机器人硬件实验与可复现性，建议同时上传 MP4 演示视频（≤ 10 MB，H.264 编码）与开源代码链接。
-- 如果由 ICRA/IROS 会议论文扩展而来，必须提供至少 30% 以上实质性新增内容，并随附详细的 Conference-to-Journal 差异说明信。
-- 所有对比表格中的最佳指标与方差（mean ± std）需交代清楚实验次数与硬件算力平台。
-- IEEE 正文引用公式直接写 (1) 而非 Eq. (1)，仅在句首写 Equation (1)。
-- IEEE 表格标题必须在表上方且使用罗马数字（TABLE I），切勿写成 Table 1。
-- 插图必须嵌入全部字体（PDF Type 1/TrueType），避免 IEEE PDF eXpress 或投稿系统 PDF 校验报错。
-
-### `ijrr` — IJRR (The International Journal of Robotics Research)
-- IJRR 使用 SAGE 官方模板 sagej.cls，参考文献为 SAGE Harvard（Author-Year），不是 IEEE 数字编号。
-- 插图标题写完整单词 Figure 1.（非 Fig. 1.），多媒体扩展文件（Extension 1, 2...）需在正文和附录索引中逐一对应。
-
-### `jfr` — JFR (Journal of Field Robotics)
-- JFR 明确要求真实非结构化野外/复杂环境（Field）实机测试，纯实验室室内或纯仿真极易被拒。
-- Wiley JFR 采用 APA Author-Year 引用，并鼓励附上真实野外测试的故障分析与 Lessons Learned。
-
-### `ras` — RAS (Robotics and Autonomous Systems)
-- 涉及自主移动机器人或无人机实验时，需说明对比基线的公平复现参数与计算耗时。
-- Elsevier 大多数期刊要求单独提交 3–5 条 Highlights（每条 ≤ 85 字符含空格）。
-- 插图按目标期刊单/双栏物理宽度制作矢量图（PDF/EPS），线条图分辨率 ≥ 1000 DPI，避免直接截图。
-- 需提供 CRediT author statement 与 Declaration of Competing Interest。
