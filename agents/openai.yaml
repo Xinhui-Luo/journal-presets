@@ -1,0 +1,8 @@
+interface:
+  display_name: "journal-presets (期刊排版规范库)"
+  short_description: "控制/机器人/航空航天 27 个中英文期刊机器可读排版规范与投稿避坑速查"
+  brand_color: "#D97706"
+  default_prompt: "Use $journal-presets to check target journal figure/table/equation/citation specs and desk-reject formatting pitfalls."
+
+policy:
+  allow_implicit_invocation: true

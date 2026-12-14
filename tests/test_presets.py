@@ -434,6 +434,26 @@ class TestJournalPresets(unittest.TestCase):
         self.assertIn("| `general-en-demo` |", custom_catalog)
         self.assertIn("### `general-en-demo` — GenEN", custom_catalog)
 
+    def test_skill_metadata_and_openai_yaml(self) -> None:
+        root = Path(__file__).resolve().parent.parent
+        skill_txt = (root / "SKILL.md").read_text(encoding="utf-8")
+        m = re.match(r"^---\n(.*?)\n---\n", skill_txt, flags=re.DOTALL)
+        self.assertIsNotNone(m)
+        fm = m.group(1)
+        self.assertIn("name: journal-presets", fm)
+        desc = " ".join(
+            line.strip()
+            for line in fm.splitlines()
+            if not line.startswith("name:") and not line.startswith("description:")
+        )
+        self.assertGreaterEqual(len(desc), 40)
+        self.assertLessEqual(len(desc), 300)
+
+        oa_yaml = (root / "agents" / "openai.yaml").read_text(encoding="utf-8")
+        self.assertIn("display_name:", oa_yaml)
+        self.assertIn("$journal-presets", oa_yaml)
+        self.assertIn("allow_implicit_invocation:", oa_yaml)
+
 
 if __name__ == "__main__":
     unittest.main()

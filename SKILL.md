@@ -1,12 +1,9 @@
 ---
 name: journal-presets
 description: >-
-  Machine-readable academic journal formatting presets and submission pitfall
-  knowledge base for Control, Robotics, and Aerospace engineering (27 English &
-  Chinese venues including IEEE TAC/T-RO/RA-L/TCST/TAES/TMECH, Automatica,
-  AIAA JGCD, IJRR, AST, CJA, 自动化学报, 航空学报, 宇航学报, 机器人, and CN Thesis).
-  Use when checking target journal layout widths, equation/table/figure specs,
-  citation styles, or desk-reject formatting pitfalls.
+  Machine-readable formatting presets and submission pitfalls for 27 Control, Robotics, and
+  Aerospace journals/theses (IEEE TAC/T-RO/RA-L/TAES, Automatica, AIAA JGCD, IJRR, 航空学报,
+  自动化学报, CN Thesis). Query widths, equation/table/figure/citation specs (期刊排版规范).
 ---
 
 # journal-presets：控制 · 机器人 · 航空航天 期刊排版规范库
@@ -44,6 +41,10 @@ python3 "<SKILL_DIR>/scripts/resolve_preset.py" get hkxb-cn --section citation
   ```powershell
   $env:JOURNAL_PRESETS_DIR = "C:\path\to\journal-presets"
   ```
+
+## 执行边界（适配 GPT-6.3 / 现代推理模型）
+
+- **直查即答，不编造期刊参数**：用户询问具体期刊/学位论文的版面宽度、图/表/公式/参考文献规范或初审雷区时，直接调用 `resolve_preset.py` 实查 JSON 并作答（单线程轻/中推理深度即可，勿派子智能体、勿停下请示计划）；若期刊未收录于 27 个预设，如实说明并提示可按需扩展 `presets/`，严禁凭记忆编造具体毫米数或字号。
 
 ## 规范维护与校验
 
